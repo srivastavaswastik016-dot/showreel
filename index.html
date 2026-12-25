@@ -157,6 +157,20 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:13px}
       <div class="cap"><h3>Hodi logo reveal</h3><p>A launch teaser that resolves into the gold Hodi logo, made in After Effects.</p></div>
     </div>
   </div>
+
+  <div class="sh r" style="margin-top:clamp(56px,8vw,96px)"><h2>AI videos</h2><p>Ad films made end to end with AI, from script to final cut.</p></div>
+  <div class="vg" style="margin-top:0">
+    <div class="vc r">
+      <div class="fr"><video id="indya" src="vid/indya.mp4" poster="vid/indya.webp" muted loop playsinline preload="metadata" aria-label="House of Indya AI ad film"></video>
+      <button class="snd" data-v="indya" aria-pressed="false">Sound on</button></div>
+      <div class="cap"><h3>House of Indya: one cart</h3><p>A daughter abroad ticks off her mother's festive shopping list in one order. AI ad film made as a job assignment.</p></div>
+    </div>
+    <div class="vc r">
+      <div class="fr"><video id="saffron" src="vid/saffron.mp4" poster="vid/saffron.webp" muted loop playsinline preload="metadata" aria-label="Saffron Homes AI ad film"></video>
+      <button class="snd" data-v="saffron" aria-pressed="false">Sound on</button></div>
+      <div class="cap"><h3>Saffron Homes: the room follows</h3><p>A slow morning built around a hand-tufted rug and duvet. AI ad film made as a job assignment.</p></div>
+    </div>
+  </div>
 </div></section>
 
 <section><div class="w">
@@ -246,7 +260,7 @@ document.querySelectorAll('video').forEach(el=>vio.observe(el));
 document.querySelectorAll('.vc video').forEach(el=>el.addEventListener('click',()=>el.paused?el.play().catch(()=>{}):el.pause()));
 /* sound toggle on the reel */
 document.querySelectorAll('.snd').forEach(b=>b.onclick=()=>{
-  const el=document.getElementById(b.dataset.v);el.muted=!el.muted;if(!el.muted){el.play().catch(()=>{})}
+  const el=document.getElementById(b.dataset.v);if(el.muted)document.querySelectorAll('.snd').forEach(o=>{if(o!==b){document.getElementById(o.dataset.v).muted=true;o.textContent='Sound on';o.setAttribute('aria-pressed',false)}});el.muted=!el.muted;if(!el.muted){el.play().catch(()=>{})}
   b.textContent=el.muted?'Sound on':'Sound off';b.setAttribute('aria-pressed',!el.muted);
 });
 }
