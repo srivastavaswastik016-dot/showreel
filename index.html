@@ -77,6 +77,7 @@ h2{margin:0;font-size:clamp(24px,3vw,30px);font-weight:600;letter-spacing:-.02em
 .vc h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em}
 .vc p{margin:4px 0 0;color:var(--mute);font-size:15px}
 
+.fr16{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9}.fr16 video{width:100%;height:100%;object-fit:cover;cursor:pointer}
 /* stills */
 .ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:700px){.ph{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -125,6 +126,12 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:13px}
   <div class="cta r"><a class="b p" href="#work">See work</a><a class="b" href="mailto:srivastavaswastik016@gmail.com">Email me</a><a class="b" href="https://www.linkedin.com/in/swastik-srivastava-ba008219b">LinkedIn</a></div>
   <div class="av r"><i></i>Open to full-time, hybrid and remote video editor roles</div>
 </div>
+
+<section id="film"><div class="w">
+  <div class="sh r"><h2>About me in 60 seconds</h2><p>Everything I make starts with light.</p></div>
+  <div class="fr16 r"><video id="light" src="vid/light.mp4" poster="vid/light.webp" muted playsinline preload="metadata" aria-label="Short film about Swastik's work"></video>
+  <button class="snd" data-v="light" aria-pressed="false">Sound on</button></div>
+</div></section>
 
 <section id="work"><div class="w">
   <div class="sh r"><h2>Work</h2><p>Every video plays right here.</p></div>
@@ -257,7 +264,7 @@ const vio=new IntersectionObserver(es=>es.forEach(e=>{
 document.querySelectorAll('video').forEach(el=>vio.observe(el));
 
 /* tap a vertical video to play or pause it */
-document.querySelectorAll('.vc video').forEach(el=>el.addEventListener('click',()=>el.paused?el.play().catch(()=>{}):el.pause()));
+document.querySelectorAll('.vc video,.fr16 video').forEach(el=>el.addEventListener('click',()=>el.paused?el.play().catch(()=>{}):el.pause()));
 /* sound toggle on the reel */
 document.querySelectorAll('.snd').forEach(b=>b.onclick=()=>{
   const el=document.getElementById(b.dataset.v);if(el.muted)document.querySelectorAll('.snd').forEach(o=>{if(o!==b){document.getElementById(o.dataset.v).muted=true;o.textContent='Sound on';o.setAttribute('aria-pressed',false)}});el.muted=!el.muted;if(!el.muted){el.play().catch(()=>{})}
