@@ -111,10 +111,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .panes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .ph{position:relative;flex:var(--k) 1 calc(var(--k)*250px);aspect-ratio:var(--k);border-radius:12px;overflow:hidden}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.ph .true{clip-path:inset(100% 0 0 0);transition:clip-path .75s var(--out)}
-.tinted .ph .true{clip-path:inset(0)}
-.peek{position:absolute;inset:0;width:100%;height:100%}
-.peek:focus-visible{outline-offset:-6px;outline-color:var(--lamp)}
 .photos .k span{font-variant-numeric:tabular-nums}
 .room{display:none}
 .ctl{display:none}
@@ -166,7 +162,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .about .side{align-self:start}
 .panels.solo{display:grid}
 .panels.solo>*{grid-area:1/1}
-:root:not(.js) :is(.side,.switch,.photos .d){visibility:hidden}
+:root:not(.js) :is(.side,.switch){visibility:hidden}
 .panels.solo>[hidden]{display:block;visibility:hidden}
 .rowx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 28px;align-items:baseline;padding-bottom:clamp(26px,4svh,42px)}
 .rowx h3{font-weight:700;font-stretch:80%;letter-spacing:-.015em;line-height:1.08;font-size:clamp(23px,2.5vw,36px)}
@@ -192,8 +188,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <body>
 <header class="bar dark top" id="bar">
   <a class="me" href="#top">Swastik Srivastava</a>
-  <nav aria-label="Sections"><a href="#work">Work</a><a href="#photos">Photos</a><a href="#about">About</a><a class="keep" href="#contact">Contact</a></nav>
-  <div class="sws"><button class="switch" id="sound" type="button" role="switch" aria-checked="false"><span class="lab">Sound</span><span class="tr"><span class="kn"></span></span></button><button class="switch away" id="tint" type="button" role="switch" aria-checked="false" aria-label="Original photo colours"><span class="lab">Colour</span><span class="tr"><span class="kn"></span></span></button></div>
+  <nav aria-label="Sections"><a href="#work">Work</a><a href="#photos">Images</a><a href="#about">About</a><a class="keep" href="#contact">Contact</a></nav>
+  <div class="sws"><button class="switch" id="sound" type="button" role="switch" aria-checked="false"><span class="lab">Sound</span><span class="tr"><span class="kn"></span></span></button></div>
 </header>
 
 <main>
@@ -237,17 +233,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
   <div class="room" id="room"></div>
   <section class="photos" id="photos">
-    <div class="txt"><h2 class="big">Product photography</h2><p class="k"><span id="pk">Shot in the studio and on location</span></p><p class="d">Shown in this site's three colours. Tap a photo for the original.</p></div>
+    <div class="txt"><h2 class="big">Product images</h2><p class="k"><span id="pk">Hodi, jewellery and Urban Soule</span></p><p class="d">Campaigns, AI photoshoots and shop banners.</p></div>
     <div class="panes" id="panes">
-      <div class="ph" style="--k:1.3333" data-g="0" data-n="Python-print handbag, 1 of 3"><img class="tone" src="img/jungle-tone.webp" alt="Python-print Hodi handbag on a mossy log" width="1400" height="1050"><img class="true" data-src="img/jungle.webp" alt="" width="1400" height="1050"></div>
-      <div class="ph" style="--k:0.7533" data-g="0" data-n="Flap bag, 2 of 3"><img class="tone" src="img/wood-tone.webp" alt="Hodi flap bag on driftwood" width="736" height="977"><img class="true" data-src="img/wood.webp" alt="" width="736" height="977"></div>
-      <div class="ph" style="--k:0.8057" data-g="0" data-n="Christmas campaign, 3 of 3"><img class="tone" src="img/xmas-tone.webp" alt="Hodi Christmas campaign visual with Santa holding the bags" width="1128" height="1400"><img class="true" data-src="img/xmas.webp" alt="" width="1128" height="1400"></div>
-      <div class="ph" style="--k:1" data-g="1" data-n="School backpack, 1 of 2"><img class="tone" src="img/raman1-tone.webp" alt="Raman Bags school backpack with a cartoon car" width="1254" height="1254"><img class="true" data-src="img/raman1.webp" alt="" width="1254" height="1254"></div>
-      <div class="ph" style="--k:1" data-g="1" data-n="School backpack, 2 of 2"><img class="tone" src="img/raman2-tone.webp" alt="Raman Bags school backpack with a cartoon castle" width="1254" height="1254"><img class="true" data-src="img/raman2.webp" alt="" width="1254" height="1254"></div>
-      <div class="ph" style="--k:2.2013" data-g="2" data-n="Shop banner"><img class="tone" src="img/urban-tone.webp" alt="Urban Soule shop banner, Make it premium" width="1400" height="636"><img class="true" data-src="img/urban.webp" alt="" width="1400" height="636"></div>
-      <button class="peek" id="peek" type="button" aria-pressed="false" aria-label="Show the original colours"></button>
+      <div class="ph" style="--k:0.6667" data-g="0" data-n="Hodi handbag, 1 of 3"><img src="img/hodi-desert.webp" alt="Yellow python-print Hodi bag with a gold chain on desert sand" width="1024" height="1536" fetchpriority="low" decoding="async"></div>
+      <div class="ph" style="--k:0.7533" data-g="0" data-n="Hodi handbag, 2 of 3"><img src="img/wood.webp" alt="Hodi flap bag on driftwood against a dark brown background" width="736" height="977" fetchpriority="low" decoding="async"></div>
+      <div class="ph" style="--k:0.8057" data-g="0" data-n="Hodi Christmas campaign, 3 of 3"><img src="img/xmas.webp" alt="Hodi Christmas campaign with Santa holding the handbags" width="1128" height="1400" fetchpriority="low" decoding="async"></div>
+      <div class="ph" style="--k:0.8055" data-g="1" data-n="AI jewellery shoot, 1 of 3"><img src="img/jewel-branch.webp" alt="Gold flower earrings hanging from a branch against deep red" width="1300" height="1614" fetchpriority="low" decoding="async"></div>
+      <div class="ph" style="--k:0.8055" data-g="1" data-n="AI jewellery shoot, 2 of 3"><img src="img/jewel-portrait.webp" alt="Woman in red light wearing gold flower earrings" width="1300" height="1614" fetchpriority="low" decoding="async"></div>
+      <div class="ph" style="--k:0.8192" data-g="1" data-n="AI jewellery shoot, 3 of 3"><img src="img/jewel-pearls.webp" alt="Pearl and gold diamond-shaped earrings on a stone block" width="1300" height="1587" fetchpriority="low" decoding="async"></div>
+      <div class="ph" style="--k:2.2005" data-g="2" data-n="Urban Soule banner, 1 of 2"><img src="img/urban-premium.webp" alt="Urban Soule shop banner, Make it premium" width="1800" height="818" fetchpriority="low" decoding="async"></div>
+      <div class="ph" style="--k:2.2005" data-g="2" data-n="Urban Soule banner, 2 of 2"><img src="img/urban-trend.webp" alt="Urban Soule shop banner, Always in trend" width="1800" height="818" fetchpriority="low" decoding="async"></div>
     </div>
-    <div class="ctl" id="photoctl"><div class="seg" role="group" aria-label="Choose a brand"><button type="button">Hodi</button><button type="button">Raman Bags</button><button type="button">Urban Soule</button></div></div>
+    <div class="ctl" id="photoctl"><div class="seg" role="group" aria-label="Choose a brand"><button type="button">Hodi</button><button type="button">Jewellery</button><button type="button">Urban Soule</button></div></div>
   </section>
 
  </div>
@@ -290,7 +287,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const LIVE=document.documentElement.classList.contains('live');
 const pk=$('#pk'),bar=$('#bar'),track=$('#top'),stage=$('#stage'),hero=$('#hero'),light=$('#light'),filmbox=$('#filmbox');
 const shots=$$('.reel .shot'),wipes=$$('.reel .wipe'),vids=shots.map(s=>$('video',s)),txts=$$('.reel .txt');
-const photos=$('#photos'),ptxt=$('.txt',photos),panes=$('#panes'),phs=$$('.ph',panes),peek=$('#peek'),tint=$('#tint'),room=$('#room'),about=$('#about'),contact=$('#contact');
+const photos=$('#photos'),ptxt=$('.txt',photos),panes=$('#panes'),phs=$$('.ph',panes),room=$('#room'),about=$('#about'),contact=$('#contact');
 const NAMES=['House of Indya film','Saffron Homes film','Silchic reel','Hodi logo reveal'];
 
 /* ---- squeeze controls ---- */
@@ -330,12 +327,7 @@ const label=v=>v===light?'the opening film':'the '+NAMES[vids.indexOf(v)];
 function mark(v){const h=held.has(v),b=box(v);b.classList.toggle('paused',h);$('.tap',b).setAttribute('aria-label',(h?'Play ':'Pause ')+label(v))}
 [light,...vids].forEach(v=>{mark(v);$('.tap',box(v)).addEventListener('click',()=>{if(v.paused){held.delete(v);run(v)}else{held.add(v);v.pause()}mark(v)})});
 
-/* ---- photos: three colours, or the original on request ---- */
-const PG=phs.map(p=>+p.dataset.g),PF=[0,1,2].map(g=>PG.indexOf(g));let shown=0,col=false;
-const originals=()=>$$('.true',panes).forEach(i=>{if(!i.src)i.src=i.dataset.src});
-function colour(on){col=on;originals();panes.classList.toggle('tinted',on);tint.setAttribute('aria-checked',on);peek.setAttribute('aria-pressed',on)}
-tint.addEventListener('click',()=>colour(!col));peek.addEventListener('click',()=>colour(!col));
-tint.addEventListener('pointerenter',originals);
+const PG=phs.map(p=>+p.dataset.g),PF=[0,1,2].map(g=>PG.indexOf(g));let shown=0;
 
 /* ---- about: experience / tools ---- */
 const tabs=segment($('#tabs')),pn=[$('#p0'),$('#p1')];$('#panels').classList.add('solo');
@@ -366,7 +358,7 @@ gh.append(document.createElement('div'),ghost);stage.prepend(gh);
 const whiteName=$('.name',hero),inkName=$('.name',ghost),copyRow=$('.row',hero);
 
 filmSeg=segment($('#filmctl .seg'));photoSeg=segment($('#photoctl .seg'));
-const CUT=[.78,1.85,2.85,3.85],REST=[1.5,2.55,3.55,4.5],OPEN=4.85,PCUT=[6.2,7,7.8,8.6,9.4],PREST=[6,6.8,7.6,8.4,9.2,10],END=10.25;
+const CUT=[.78,1.85,2.85,3.85],REST=[1.5,2.55,3.55,4.5],OPEN=4.85,PCUT=[6.2,7,7.8,8.6,9.4,10.2,11],PREST=[6,6.8,7.6,8.4,9.2,10,10.8,11.6],END=11.85;
 const upright=matchMedia('(orientation:portrait) and (max-width:1100px)');
 let W,H,step,P,L,Q,R=12,small,fc;
 function measure(){
@@ -436,46 +428,48 @@ function draw(p){
     let F=blend(P,Q[0],b),n=0;k.forEach((t,i)=>{if(t>0){F=blend(Q[i],Q[i+1],t);n=i+(t>.5)}});
     const e0=b<1?(1-b)*F.h:0;
     panes.style.clipPath=`inset(${F.y+e0}px ${W-F.x-F.w}px ${H-F.y-F.h}px ${F.x}px round ${F.r}px)`;
-    Q.forEach((q,i)=>{const on=(i===0||k[i-1]>0)&&(i===5||k[i]<1);vis(phs[i],on);if(!on)return;
+    Q.forEach((q,i)=>{const on=(i===0||k[i-1]>0)&&(i===k.length||k[i]<1);vis(phs[i],on);if(!on)return;
       const sc=Math.max(F.w/q.w,F.h/q.h),ty=F.y+F.h/2-sc*q.h/2,t=i?k[i-1]:1;
       phs[i].style.transform=`translate(${F.x+F.w/2-sc*q.w/2}px,${ty}px) scale(${sc})`;
       phs[i].style.clipPath=t<1?`inset(${(F.y+F.h*(1-t)-ty)/sc}px 0 0 0)`:'none'});
-    peek.style.cssText=`left:${F.x}px;top:${F.y}px;width:${F.w}px;height:${F.h}px;right:auto;bottom:auto`;
     if(n!==shown||!pk.dataset.on){shown=n;pk.dataset.on=1;pk.textContent=phs[n].dataset.n;photoSeg.set(PG[n])}
   }
   /* captions, controls and playback follow */
   const v=p<.92?-1:p<2.05?0:p<3.05?1:p<4.05?2:p<OPEN+.16?3:p<OPEN+.5?9:4;
   if(v!==view){view=v;txts.forEach((t,i)=>t.classList.toggle('on',i===v));ptxt.classList.toggle('on',v===4);
     $('#filmctl').classList.toggle('on',v>=0&&v<4);$('#photoctl').classList.toggle('on',v===4);
-    if(v>2)originals();
     if(v>=0&&v<4){filmSeg.set(v);prime(vids[v+1])}}
   if(p>.04)prime(vids[0]);
   const list=[];if(a[0]<1)list.push(light);a.forEach((x,i)=>{if(x>0&&(i<3?a[i+1]:b)<1)list.push(vids[i])});
   const gone=scrollY>top0()+track.offsetHeight-60;const L2=gone?[]:list;
   const key=L2.map(x=>x.id).join();if(key!==last){const first=last==='';last=key;clearTimeout(pt);first?playing(L2):pt=setTimeout(playing,130,L2)}
   const n=gone||v>3?null:v<0?light:vids[v];if(n!==now){now=n;voice()}
-  tint.classList.toggle('away',gone||v!==4);
   /* header and contact */
   const[ac]=opens(about,inside),[c,q]=opens(contact,said);
   const dark=r.t<30||(ot<30&&ac>.04)||(q>.96&&c<.04);
   bar.classList.toggle('top',p<.7);bar.classList.toggle('dark',dark);bar.classList.toggle('solid',(ac<=.04||scrollY>top0()+END*step+4)&&c>.04);
   const th=c<.3?'#8c1420':ac<.4?'#f3d69b':p>OPEN+.3?'#050505':p>.6?'#f3d69b':'#050505';if(theme.content!==th)theme.content=th;
 }
-let raf=0,t0=0;
+/* If scrolling stops while one picture is halfway over another, the change finishes by itself. */
+const ZONES=[[.06,1.12,.5],...CUT.slice(1).map(c=>[c,c+.42,.5]),[OPEN,OPEN+1,.4],...PCUT.map(c=>[c,c+.4,.5])];
+const settle=p=>{for(const[a,b,m]of ZONES)if(p>a&&p<b)return p<a+(b-a)*m?(a<.1?0:a):b;return p};
+let raf=0,t0=0,calm=false,touch=false,idle;
 function tick(t){
-  const target=clamp((scrollY-top0())/step,0,END),dt=Math.min(50,t-t0||16);t0=t;
-  cur=cur<0||Math.abs(target-cur)>2.4?target:cur+(target-cur)*(1-Math.exp(-dt/70));
-  if(Math.abs(target-cur)<.0008)cur=target;
+  const raw=clamp((scrollY-top0())/step,0,END),target=calm?settle(raw):raw,dt=Math.min(50,t-t0||16);t0=t;
+  cur=cur<0||Math.abs(target-cur)>2.4?target:cur+(target-cur)*(1-Math.exp(-dt/(calm?130:70)));
+  if(Math.abs(target-cur)<(calm?.004:.0008))cur=target;
   draw(cur);raf=cur===target?0:requestAnimationFrame(tick);
 }
 const wake=()=>{if(!raf){t0=performance.now();raf=requestAnimationFrame(tick)}};
+const rest=()=>{clearTimeout(idle);if(!touch)idle=setTimeout(()=>{calm=true;wake()},150)};
 const goto=p=>scrollTo({top:top0()+p*step,behavior:'smooth'});
 filmSeg.btns.forEach((b,i)=>b.addEventListener('click',()=>goto(REST[i])));
 photoSeg.btns.forEach((b,i)=>b.addEventListener('click',()=>goto(PREST[PF[i]])));
 $$('a[href="#work"],a[href="#photos"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(0,'',a.hash);goto(a.hash==='#work'?REST[0]:PREST[0])}));
 let lw=0;
 function relayout(){if(innerWidth===lw&&Math.abs(stage.clientHeight-H)<2)return;const keep=lw?clamp((scrollY-top0())/step,0,END):-1,inside=keep>0&&keep<END;lw=innerWidth;measure();filmSeg.place();photoSeg.place();if(inside)scrollTo({top:top0()+keep*step,behavior:'instant'});cur=-1;wake()}
-addEventListener('resize',relayout);addEventListener('scroll',wake,{passive:true});
+addEventListener('resize',relayout);addEventListener('scroll',()=>{calm=false;wake();rest()},{passive:true});
+addEventListener('touchstart',()=>{touch=true;clearTimeout(idle)},{passive:true});['touchend','touchcancel'].forEach(e=>addEventListener(e,x=>{touch=x.touches.length>0;rest()},{passive:true}));
 document.fonts&&document.fonts.ready.then(()=>{lw=0;measure();cur=-1;wake()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){last='';wake()}});
 relayout();voice();
