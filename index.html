@@ -79,7 +79,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ---------- plain layout (no script, or reduced motion) ---------- */
 .hero{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:100svh;background:var(--film);color:#fff}
 .film{position:relative;min-height:0}
-.film video{position:absolute;left:0;top:14px;width:100%;height:calc(100% + 9svh);max-width:none;object-fit:contain;-webkit-mask-image:linear-gradient(#000 74%,transparent 98%),linear-gradient(90deg,transparent calc(50% - 81svh),#000 calc(50% - 70svh) calc(50% + 70svh),transparent calc(50% + 81svh));-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 74%,transparent 98%),linear-gradient(90deg,transparent calc(50% - 81svh),#000 calc(50% - 70svh) calc(50% + 70svh),transparent calc(50% + 81svh));mask-composite:intersect}
+.film video{position:absolute;left:0;right:0;top:14px;margin-inline:auto;width:auto;height:calc(100% + 9svh);aspect-ratio:16/9;max-width:100%;object-fit:contain;--v:linear-gradient(#000 74%,transparent 98%);--h:linear-gradient(90deg,transparent,#000 11% 92%,transparent);-webkit-mask-image:var(--v),var(--h);-webkit-mask-composite:source-in;mask-image:var(--v),var(--h);mask-composite:intersect}
 .copy{position:relative;z-index:3;pointer-events:none;padding:0 var(--pad) max(26px,env(safe-area-inset-bottom))}
 .name{font-size:min(12.35vw,30svh);white-space:nowrap;margin-left:-.04em}
 .copy .row{display:flex;align-items:center;justify-content:space-between;gap:20px 48px;margin-top:clamp(18px,2.6svh,30px)}
@@ -88,7 +88,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .copy a{pointer-events:auto}
 .ghost{display:none}
 @media(orientation:portrait) and (max-width:1100px){
-  .film video{top:56px;height:calc(100% - 56px);-webkit-mask-image:none;mask-image:none}
+  .film video{top:56px;width:100%;height:calc(100% - 56px);aspect-ratio:auto;-webkit-mask-image:none;mask-image:none}
   .name{font-size:min(23.6vw,17svh);line-height:.84}
   .name span{display:block}
   .copy .row{flex-direction:column;align-items:flex-start}
