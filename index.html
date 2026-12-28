@@ -26,9 +26,11 @@ document.documentElement.classList.add('js');
   --pad:max(4.5vw,20px);
   --out:cubic-bezier(.2,.8,.2,1);
   --spring:linear(0,.24 7%,.72 17%,.98 25%,1.07 33%,1.06 41%,1.01 53%,.99 64%,1);
+  --la:125deg;--dx:.6;--dy:.8;   /* where the light is travelling; moved by the script */
+  --lit:linear-gradient(var(--la),#b52638,var(--red) 48%,#6f0f19);
   color-scheme:light;
 }
-.photos,.room{--bg:var(--black);--ink:var(--lamp);--soft:#b59f74;--on:var(--lamp);--onink:var(--black);--well:rgba(243,214,155,.16)}
+.photos,.room{--lit:linear-gradient(var(--la),#fff4d6,var(--lamp) 46%,#d3a861);--bg:var(--black);--ink:var(--lamp);--soft:#b59f74;--on:var(--lamp);--onink:var(--black);--well:rgba(243,214,155,.16)}
 ::selection{background:var(--red);color:var(--lamp)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -44,7 +46,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ---------- squeeze: the one motion every control shares ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:25px;font-weight:500;text-decoration:none;white-space:nowrap;transition:transform .55s var(--spring)}
 .btn:active{transform:scale(.95,.86);transition-duration:.09s}
-.lit{background:var(--lamp);color:var(--black)}
+.btn{position:relative}
+.lit{background:linear-gradient(var(--la),#fff4d6,var(--lamp) 46%,#d3a861);color:var(--black)}
 .txtlink{font-weight:500;text-underline-offset:5px;text-decoration-thickness:1px;min-height:44px;display:inline-flex;align-items:center}
 
 .switch.away{opacity:0;visibility:hidden}
@@ -61,7 +64,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .seg{position:relative;display:inline-flex;padding:4px;border-radius:26px;background:var(--well);color:var(--ink)}
 .seg button,.seg .top span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;font-size:16px;font-weight:500;white-space:nowrap}
-.seg .top{position:absolute;inset:4px;display:flex;background:var(--on);color:var(--onink);pointer-events:none;clip-path:inset(0 var(--r) 0 var(--l) round 22px);transition:--l .5s var(--out),--r .5s var(--out)}
+.seg .top{position:absolute;inset:4px;display:flex;background:var(--lit);color:var(--onink);pointer-events:none;clip-path:inset(var(--l) 0 var(--r) 0 round 22px);transition:--l .5s var(--out),--r .5s var(--out)}
+.seg:not(.tall) .top{clip-path:inset(0 var(--r) 0 var(--l) round 22px)}
+.seg.tall,.seg.tall .top{flex-direction:column}
 .seg .top.fwd{transition:--l .56s var(--out),--r .24s var(--out)}
 .seg .top.back{transition:--l .24s var(--out),--r .56s var(--out)}
 
@@ -93,6 +98,47 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero,.photos,.room,.wipe.leaves,.hall,.bar.dark::before{background:var(--grain),var(--black)}
 .contact{background:var(--grain),radial-gradient(120% 90% at 20% 0,rgba(176,32,46,.5),rgba(176,32,46,0) 60%),var(--red)}
 #light{mix-blend-mode:lighten}
+
+/* ---------- one light for the whole page: beam, rims and shadows all follow it ---------- */
+.sky{display:none}
+.live .sky{display:block;position:absolute;inset:0 0 -140px;z-index:0;overflow:hidden;pointer-events:none}
+.live :is(.about,.contact)>.sky{inset:0;overflow:clip}
+.live :is(.about,.contact)>.sky .win{position:sticky;top:0;height:100svh;overflow:hidden}
+.live :is(.about,.contact)>:not(.sky,.edge,.vh){position:relative;z-index:1}
+.live .hall>.sky{inset:0;overflow:clip}.live .hall>.sky .win{position:sticky;top:0;height:100svh;overflow:hidden}
+.live .hall>section{position:relative;z-index:1}
+.live .hero .sky{opacity:.5}.live .contact .sky{opacity:.8}
+.beam{position:absolute;left:0;top:-300px;width:300px;height:600px;transform-origin:0 50%;will-change:transform}
+.beam::before{content:"";position:absolute;inset:0;background:url(img/beam.webp) 0 0/100% 100%;transform-origin:0 50%;animation:sway 9s ease-in-out infinite alternate}
+.beam.gold::before{background-image:url(img/beam-gold.webp)}
+@keyframes sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+.live .stage{background:var(--grain),var(--leaf) 0 0/600px,var(--lamp)}
+.live .about{background:var(--grain),var(--leaf) 0 100%/600px,var(--lamp)}
+.live .contact{background:var(--grain),var(--red)}
+.bar .sky{inset:0 0 -14px;z-index:-1;opacity:0;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.bar.solid .sky{opacity:1}
+.bar .beam:not(.gold),.bar.dark .beam.gold{visibility:hidden}.bar.dark .beam:not(.gold){visibility:visible}
+/* rim: the edge that faces the light catches it */
+#rim,.edge{position:absolute;pointer-events:none;border-radius:12px;display:none}
+.live #rim{display:block;left:0;top:0;z-index:10}
+.live .edge{z-index:2;top:0;bottom:0}
+#rim::before,.edge::before,.seg::before,.btn::before,.switch .tr::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:linear-gradient(var(--la),rgba(255,246,222,.95),rgba(255,222,160,.5) 16%,rgba(255,214,150,0) 40%,rgba(255,214,150,0) 86%,rgba(255,214,150,.16));
+  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#rim::before{inset:-1px;padding:2px}
+.edge::before{padding:2px}
+.seg::before,.switch .tr::before{padding:1px;z-index:1}
+#rim::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:calc(var(--dx)*-16px) calc(var(--dy)*-16px) 34px -16px rgba(255,214,150,.62),calc(var(--dx)*-4px) calc(var(--dy)*-4px) 9px -4px rgba(255,240,208,.7)}
+#cast{display:none}
+.live #cast{display:block;position:absolute;left:0;top:0;z-index:0;pointer-events:none}
+#cast i{position:absolute;will-change:transform}
+#cast i:first-child{inset:58px;background:rgba(74,38,0,.44);box-shadow:0 0 84px 58px rgba(74,38,0,.44)}
+#cast i:last-child{inset:16px;background:rgba(74,38,0,.3);box-shadow:0 0 24px 16px rgba(74,38,0,.3)}
+.live .reels .seg,.live .about .seg{box-shadow:calc(var(--dx)*7px) calc(var(--dy)*7px) 16px -4px rgba(74,38,0,.28)}
+.live .btn.lit{box-shadow:calc(var(--dx)*9px) calc(var(--dy)*9px) 22px -4px rgba(0,0,0,.5)}
+/* letters: a bright edge on the lit side, on gold; a falloff across the word, on black and red */
+.live .reels .big,.live .about h3{text-shadow:calc(var(--dx)*-1.1px) calc(var(--dy)*-1.1px) 0 rgba(255,251,234,.8),calc(var(--dx)*3px) calc(var(--dy)*3px) 7px rgba(74,38,0,.2)}
+.live :is(.photos,.contact) .big,.live .name.glow{background:linear-gradient(var(--la),#fff7e2 4%,var(--lamp) 42%,#b88d4d 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.14em;margin-bottom:-.14em}
 .live .wipe video{position:absolute;left:-1px;top:-1px;width:calc(100% + 2px);height:calc(100% + 2px);max-width:none}
 
 /* ---------- plain layout (no script, or reduced motion) ---------- */
@@ -137,7 +183,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .live .hero{position:absolute;inset:0 0 -140px;padding-bottom:140px;min-height:0;z-index:1;will-change:clip-path}
 .live .ghost{position:absolute;inset:0;z-index:0;display:grid;grid-template-rows:minmax(0,1fr) auto;color:var(--black);pointer-events:none}
 .live .ghost .row{visibility:hidden}
-.live .name.lightup{background:linear-gradient(100deg,var(--lamp) 0 42%,#fff3d6 49%,#26221b 55% 100%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:lightup 2.1s .25s cubic-bezier(.35,.1,.25,1) both}
+.live .name.lightup{background:linear-gradient(100deg,#fff7e2 1%,var(--lamp) 14%,#b88d4d 33% 42%,#fff3d6 49%,#26221b 55% 100%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:lightup 2.1s .25s cubic-bezier(.35,.1,.25,1) both}
 @keyframes lightup{to{background-position:0% 0}}
 .live .reels,.live .photos{padding:0}
 .live .photos{background:none}
@@ -173,6 +219,29 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .live .ctl .seg button,.live .ctl .seg .top span{padding:0 20px;font-size:16px}
 }
 
+/* ---------- desktop: one 12-column grid, 3 | 6 | 3. Words left, picture on the centre line, picker right ---------- */
+.live .name{font-size:var(--nf,min(12.35vw,30svh))}
+.tri .txt h3,.tri .txt h2{font-size:clamp(38px,min(4vw,9.4svh),82px)}
+.tri .txt .k{margin-top:clamp(16px,2.4svh,26px)}
+.tri .txt .d{max-width:32ch}
+.tri .ctl{left:auto;right:var(--pad)}
+.tri .ctl .seg{border-radius:26px;padding:6px}
+.tri .ctl .seg .top{inset:6px}
+.tri .ctl .seg button,.tri .ctl .seg .top span{justify-content:flex-start;min-height:clamp(44px,5.6svh,54px);padding:0 26px 0 22px;font-size:clamp(17px,1.15vw,21px);font-weight:600;font-stretch:88%}
+.tri .about{grid-template-columns:var(--side) minmax(0,1fr);gap:0 var(--g);align-content:center;padding-block:96px 72px}
+.tri .rowx{grid-template-columns:minmax(0,1fr) var(--side);gap:4px var(--g);padding:clamp(16px,2.6svh,28px) 0;box-shadow:0 -1px rgba(5,5,5,.2)}
+.tri .rowx h3{font-size:clamp(25px,2.15vw,44px)}
+.tri .rowx time{font-size:clamp(16px,1vw,19px)}
+.tri #p1 .rowx{grid-template-columns:minmax(0,1fr) minmax(0,1.32fr)}
+.tri #p1 .rowx p{grid-column:2;font-size:clamp(17px,1.1vw,21px)}
+.tri .about .side{padding-top:clamp(10px,2svh,22px)}
+.tri .contact{padding-block:clamp(96px,15svh,150px) 48px}
+.tri .contact>div:not(.sky,.foot,.edge){display:grid;grid-template-columns:var(--c8) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:var(--g);align-content:start}
+.tri .contact h2{grid-row:1/3;font-size:min(calc(var(--c8)/3.75),33svh)}
+.tri .contact .say{align-self:end;margin:0}
+.tri .contact .acts{align-self:end;margin-top:26px}
+.tri .contact .foot{padding-top:22px;box-shadow:0 -1px rgba(243,214,155,.3)}
+
 /* ---------- about ---------- */
 .track{position:relative;z-index:0}
 .hall{position:relative;z-index:1}
@@ -205,6 +274,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </head>
 <body>
 <header class="bar dark top" id="bar">
+  <div class="sky" aria-hidden="true"><i class="beam gold"></i><i class="beam"></i></div>
   <a class="me" href="#top">Swastik Srivastava</a>
   <nav aria-label="Sections"><a href="#work">Work</a><a href="#photos">Images</a><a href="#about">About</a><a class="keep" href="#contact">Contact</a></nav>
   <div class="sws"><button class="switch" id="sound" type="button" role="switch" aria-checked="false"><span class="lab">Sound</span><span class="tr"><span class="kn"></span></span></button></div>
@@ -213,8 +283,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <main>
 <div class="track" id="top">
  <div class="stage" id="stage">
+  <div class="sky" aria-hidden="true"><i class="beam gold"></i></div>
+  <div id="cast" aria-hidden="true"><i></i><i></i></div>
 
   <section class="hero" id="hero" aria-label="Introduction">
+    <div class="sky" aria-hidden="true"><i class="beam"></i></div>
     <div class="film" id="filmbox">
       <video id="light" src="vid/light.mp4" muted loop playsinline autoplay preload="auto" aria-label="A 60-second film about Swastik's work: photography, editing, motion and AI video"></video>
       <button class="tap" type="button" aria-label="Pause the opening film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.8l11-7.4c.6-.4.6-1.2 0-1.6l-11-7.4c-.7-.5-1.6 0-1.6.8z"/></svg></button>
@@ -249,7 +322,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <div class="ctl" id="filmctl"><div class="seg" role="group" aria-label="Choose a film"><button type="button">Indya</button><button type="button">Saffron</button><button type="button">Silchic</button><button type="button">Hodi</button></div></div>
   </section>
 
-  <div class="room" id="room"></div>
+  <div class="room" id="room"><div class="sky" aria-hidden="true"><i class="beam"></i></div></div>
   <section class="photos" id="photos">
     <div class="txt"><h2 class="big">Product images</h2><p class="k"><span id="pk">Hodi, jewellery and Urban Soule</span></p><p class="d">Campaigns, AI photoshoots and shop banners.</p></div>
     <div class="panes" id="panes">
@@ -264,11 +337,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </div>
     <div class="ctl" id="photoctl"><div class="seg" role="group" aria-label="Choose a brand"><button type="button">Hodi</button><button type="button">Jewellery</button><button type="button">Urban Soule</button></div></div>
   </section>
+  <div id="rim" aria-hidden="true"></div>
 
  </div>
 </div>
 
 <div class="hall"><section class="about" id="about">
+  <div class="sky" aria-hidden="true"><div class="win"><i class="beam gold"></i></div></div><div class="edge" aria-hidden="true"></div>
   <h2 class="vh">About</h2>
   <div class="side"><div class="seg" id="tabs" role="tablist" aria-label="About Swastik"><button type="button" role="tab" id="t0" aria-controls="p0">Experience</button><button type="button" role="tab" id="t1" aria-controls="p1">Tools</button></div></div>
   <div class="panels" id="panels">
@@ -289,7 +364,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div>
 </section></div>
 
-<div class="hall"><section class="contact dark" id="contact">
+<div class="hall"><div class="sky" aria-hidden="true"><div class="win"><i class="beam gold"></i></div></div><section class="contact dark" id="contact">
+  <div class="sky" aria-hidden="true"><div class="win"><i class="beam"></i></div></div><div class="edge" aria-hidden="true"></div>
   <div>
     <h2 class="big">Have a film<br>to make?</h2>
     <p class="say">I'm looking for video editor and AI video editor roles, full-time, hybrid or remote. Email or call, and I'll get back to you.</p>
@@ -316,9 +392,10 @@ function segment(el){
   btns.forEach(b=>{const s=document.createElement('span');s.textContent=b.textContent;top.append(s)});
   el.append(top);
   let cur=-1;
-  const place=()=>{if(cur<0)return;const b=btns[cur],w=el.clientWidth-8;
-    btns.forEach((x,i)=>{top.children[i].style.cssText=`flex:none;width:${x.offsetWidth}px;padding:0`});
-    top.style.setProperty('--l',b.offsetLeft-4+'px');top.style.setProperty('--r',w-(b.offsetLeft-4)-b.offsetWidth+'px')};
+  const place=()=>{if(cur<0)return;const b=btns[cur],tall=el.classList.contains('tall'),p0=btns[0].offsetLeft,q0=btns[0].offsetTop;
+    btns.forEach((x,i)=>{top.children[i].style.cssText=`flex:none;width:${x.offsetWidth}px;height:${x.offsetHeight}px;`+(tall?'':'padding:0')});
+    const a=tall?b.offsetTop-q0:b.offsetLeft-p0,z=tall?btns[btns.length-1].offsetTop+btns[btns.length-1].offsetHeight-b.offsetTop-b.offsetHeight:el.clientWidth-2*p0-a-b.offsetWidth;
+    top.style.setProperty('--l',a+'px');top.style.setProperty('--r',z+'px')};
   const set=i=>{if(i===cur)return;top.classList.toggle('fwd',i>cur);top.classList.toggle('back',i<cur);
     if(cur>=0)squash(top);cur=i;
     btns.forEach((b,k)=>b.setAttribute(el.getAttribute('role')==='tablist'?'aria-selected':'aria-pressed',k===i));place()};
@@ -373,24 +450,37 @@ if(!LIVE){
 const ghost=$('.copy',hero).cloneNode(true),gh=document.createElement('div');
 gh.className='ghost';gh.setAttribute('aria-hidden','true');gh.inert=true;$('.name',ghost).classList.remove('lightup');
 gh.append(document.createElement('div'),ghost);stage.prepend(gh);
+$('.name',hero).addEventListener('animationend',e=>{e.target.classList.remove('lightup');e.target.classList.add('glow')});
 const whiteName=$('.name',hero),inkName=$('.name',ghost),copyRow=$('.row',hero);
 
 filmSeg=segment($('#filmctl .seg'));photoSeg=segment($('#photoctl .seg'));
 const CUT=[.78,1.85,2.85,3.85],REST=[1.5,2.55,3.55,4.5],OPEN=4.85,PCUT=[6.2,7,7.8,8.6,9.4,10.2,11],PREST=[6,6.8,7.6,8.4,9.2,10,10.8,11.6],END=11.85;
 const upright=matchMedia('(orientation:portrait) and (max-width:1100px)');
-let W,H,step,P,L,Q,R=12,small,fc;
+let W,H,step,P,L,Q,R=12,small,tri,fc;
+const root=document.documentElement;
 function measure(){
   W=stage.clientWidth;H=stage.clientHeight;small=upright.matches;step=H*(small?.72:.82);
   track.style.height=H+END*step+'px';
-  const pad=Math.max(W*.045,20),s=stage.style,set=(k,v)=>s.setProperty(k,v+'px');
+  tri=!small&&W>=1000&&H>=560;root.classList.toggle('tri',tri);
+  $$('.ctl .seg').forEach(e=>e.classList.toggle('tall',tri));
+  const pad=small||!tri?Math.max(W*.045,20):Math.max(W*.05,(W-1680)/2),s=stage.style,set=(k,v)=>s.setProperty(k,v+'px');
+  root.style.setProperty('--pad',pad+'px');
+  /* the name runs the full width of the page margins */
+  const nm=$('.name',hero);nm.style.fontSize='100px';const nw=small?Math.max(...$$('span',nm).map(x=>{x.style.display='inline-block';const w=x.offsetWidth;x.style.display='';return w})):(()=>{const g=document.createRange();g.selectNodeContents(nm);return g.getBoundingClientRect().width})();nm.style.fontSize='';
+  root.style.setProperty('--nf',Math.min((W-2*pad)/nw*100*1.005,H*(small?.2:.34))+'px');
   if(small){
     set('--tw',W-2*pad);set('--cb',18);
     const foot=16+Math.max(...txts.map(t=>t.offsetHeight),ptxt.offsetHeight)+16+52+18,h=Math.min(H-64-foot,(W-2*pad)*16/9),w=h*9/16;
     P={x:(W-w)/2,y:64,w,h};L={x:pad,y:64,w:W-2*pad,h:H-64-foot};
     set('--tt',64+h+16);
-    ptxt.style.top=64+L.h+16+'px';
+    ptxt.style.top=64+L.h+16+'px';ptxt.style.width='';
+  }else if(tri){
+    const g=Math.min(32,Math.max(20,W*.0167)),c=(W-2*pad-11*g)/12,side=3*c+2*g,ax=pad+side+g,aw=W-2*ax,top=84,foot=48,fh=H-top-foot,w=Math.min(fh*9/16,aw),h=w*16/9;
+    root.style.setProperty('--side',side+'px');root.style.setProperty('--g',g+'px');root.style.setProperty('--c8',8*c+7*g+'px');
+    P={x:(W-w)/2,y:top+(fh-h)/2,w,h};L={x:ax,y:top,w:aw,h:fh};
+    set('--tw',Math.min(P.x-pad-g*1.5,620));set('--cb',foot);set('--tb',foot);ptxt.style.top='';ptxt.style.width=side+'px';
   }else{
-    const tw=Math.max(Math.min(W*.33,480),$('#photoctl').offsetWidth),l=pad+tw+W*.05,fh=H-76-34,w=Math.min(fh*9/16,W-pad-l),h=w*16/9;
+    ptxt.style.width='';const tw=Math.max(Math.min(W*.33,480),$('#photoctl').offsetWidth),l=pad+tw+W*.05,fh=H-76-34,w=Math.min(fh*9/16,W-pad-l),h=w*16/9;
     P={x:l+(W-pad-l-w)/2,y:76+(fh-h)/2,w,h};L={x:l,y:76,w:W-pad-l,h:fh};
     set('--tw',tw);set('--cb',34);set('--tb',34+52+34);ptxt.style.top='';
   }
@@ -403,11 +493,41 @@ const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),inv=(a,b,x)=>clamp((x-a)/(b-a
 const io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const vis=(el,on)=>{const v=on?'visible':'hidden';if(el.style.visibility!==v)el.style.visibility=v};
 const top0=()=>track.offsetTop;
-const said=$$(':scope>*',contact);said.forEach(k=>k.style.transformOrigin='0 0');
+const said=$$(':scope>:not(.sky,.edge)',contact);said.forEach(k=>k.style.transformOrigin='0 0');
 const blend=(a,b,t)=>({x:mix(a.x,b.x,t),y:mix(a.y,b.y,t),w:mix(a.w,b.w,t),h:mix(a.h,b.h,t),r:mix(a.r,b.r,t)});
+/* ---- the light. One source crosses the page from left to right as you scroll; the pointer pulls its aim. ---- */
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const beams=$$('.beam'),homes=beams.map(b=>b.closest('.win')||b.closest('.sky')),rim=$('#rim'),cast=$('#cast'),cs=$$('i',cast);
+const lit=beams.map(b=>bar.contains(b)?()=>bar.classList.contains('solid')&&b.classList.contains('gold')!==bar.classList.contains('dark'):
+  hero.contains(b)?p=>p<1.2:room.contains(b)?p=>p>OPEN:stage.contains(b)?p=>p>.05&&p<OPEN+.62:()=>true);
+const PATH=[[0,-.1,-.2,.6,.6],[1.5,-.07,-.24,.5,.5],[4.5,.17,-.28,.5,.52],[6,.24,-.3,.5,.5],[11.6,.84,-.3,.5,.5],[12.85,1.08,-.2,.45,.56],[13.85,1.1,-.16,.3,.5]];
+const lamp={x:0,y:0,ax:0,ay:0,set:false},mouse={x:0,y:0,k:0};
+if(fine)addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.k=.42;wake()},{passive:true});
+let lastRim='';
+function shine(p,dt){
+  const u=p<END?p:END+(1-clamp(about.getBoundingClientRect().top/innerHeight))+(1-clamp(contact.getBoundingClientRect().top/innerHeight));
+  let i=1;while(i<PATH.length-1&&PATH[i][0]<u)i++;
+  const A=PATH[i-1],B=PATH[i],t=inv(A[0],B[0],u),at=k=>mix(A[k],B[k],t);
+  const goal={x:at(1)*W,y:at(2)*H,ax:mix(at(3)*W,mouse.x,mouse.k),ay:mix(at(4)*H,mouse.y,mouse.k)},f=lamp.set?1-Math.exp(-dt/190):1;
+  let moving=false;for(const k in goal){const d=goal[k]-lamp[k];if(Math.abs(d)>.4&&lamp.set){lamp[k]+=d*f;moving=true}else lamp[k]=goal[k]}
+  lamp.set=true;
+  const dx=lamp.ax-lamp.x,dy=lamp.ay-lamp.y,n=Math.hypot(dx,dy),an=Math.atan2(dy,dx),K=Math.hypot(W,H)*1.5/300;
+  const deg=Math.atan2(dx,-dy)*180/Math.PI,q=Math.round(deg/2.5)*2.5,vx=dx/n,vy=dy/n;
+  if(q!==lamp.q){lamp.q=q;const a=q*Math.PI/180;root.style.setProperty('--la',q+'deg');root.style.setProperty('--dx',Math.sin(a).toFixed(2));root.style.setProperty('--dy',(-Math.cos(a)).toFixed(2))}
+  cs[0].style.transform=`translate(${vx*52}px,${vy*52}px)`;cs[1].style.transform=`translate(${vx*15}px,${vy*15}px)`;
+  beams.forEach((b,i)=>{const h=homes[i],bx=h.getBoundingClientRect(),on=lit[i](p)&&bx.bottom>0&&bx.top<innerHeight;
+    if(on!==b._on){b._on=on;b.style.display=on?'':'none'}
+    if(on)b.style.transform=`translate(${lamp.x}px,${lamp.y-bx.top}px) rotate(${an}rad) scale(${K})`});
+  return moving;
+}
+function frame(x,y,w,h,rad,o,sh){
+  const key=[x,y,w,h,o,sh].map(v=>v.toFixed(1)).join();if(key===lastRim)return;lastRim=key;
+  const c=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${rad}px;`;
+  rim.style.cssText=c+`opacity:${o}`;cast.style.cssText=c+`opacity:${sh}`;
+}
 /* a room squeezes open and its contents grow with it */
 function opens(el,kids){const c=el.getBoundingClientRect().top/innerHeight,q=io(1-clamp((c-.08)/.8)),side=(1-q)*(small?24:34);
-  if(el._q!==q){el._q=q;el.style.clipPath=q<1?`inset(0 ${side}% 0 ${side}% round ${(1-q)*28}px)`:'none';kids.forEach(k=>k.style.transform=q<1?`translateX(${(side*W-2*side*k.offsetLeft)/100}px) scale(${1-side/50})`:'none')}
+  if(el._q!==q){el._q=q;el.style.clipPath=q<1?`inset(0 ${side}% 0 ${side}% round ${(1-q)*28}px)`:'none';$('.edge',el).style.cssText=q<1?`display:block;left:${side}%;right:${side}%;border-radius:${(1-q)*28}px;opacity:${Math.min(1,(1-q)*5)}`:'display:none';kids.forEach(k=>k.style.transform=q<1?`translateX(${(side*W-2*side*k.offsetLeft)/100}px) scale(${1-side/50})`:'none')}
   return[c,q]}
 const inside=$$('.side,.panels',about);inside.forEach(k=>k.style.transformOrigin='0 0');
 const theme=$('meta[name=theme-color]');
@@ -442,9 +562,12 @@ function draw(p){
   const o=io(inv(OPEN,OPEN+.45,p)),ot=mix(P.y,0,io(inv(OPEN+.12,OPEN+.6,p))),full=o===1&&ot===0,k=PCUT.map(c=>io(inv(c,c+.4,p)));
   vis(room,o>0);wipes[3].classList.toggle('leaves',o>0);if(o>0)room.style.clipPath=!full?`inset(${ot}px ${mix(W-P.x-P.w,0,o)}px ${mix(H-P.y-P.h+140,0,o)}px ${mix(P.x,0,o)}px round ${R*(1-o)}px)`:'none';
   const pv=b>0;vis(panes,pv);
+  if(!pv){const w0=W-r.l-r.r,h0=Math.min(H+140-r.t-r.b,H+40-r.t),inH=e<1&&a[0]<1;
+    if(o>0){const x=mix(P.x,0,o),rr=mix(W-P.x-P.w,0,o);frame(x,ot,W-x-rr,H-ot+140*o-mix(H-P.y-P.h,0,o),R*(1-o),1-o,1-o)}
+    else frame(inH?r.l:P.x,inH?r.t:P.y,inH?w0:P.w,inH?h0:P.h,R,Math.min(1,e*3),Math.min(1,e*1.6))}
   if(pv){
     let F=blend(P,Q[0],b),n=0;k.forEach((t,i)=>{if(t>0){F=blend(Q[i],Q[i+1],t);n=i+(t>.5)}});
-    const e0=b<1?(1-b)*F.h:0;
+    const e0=b<1?(1-b)*F.h:0;frame(F.x,F.y+e0,F.w,F.h-e0,F.r,inv(.05,.5,b),0);
     panes.style.clipPath=`inset(${F.y+e0}px ${W-F.x-F.w}px ${H-F.y-F.h}px ${F.x}px round ${F.r}px)`;
     Q.forEach((q,i)=>{const on=(i===0||k[i-1]>0)&&(i===k.length||k[i]<1);vis(phs[i],on);if(!on)return;
       const sc=Math.max(F.w/q.w,F.h/q.h),ty=F.y+F.h/2-sc*q.h/2,t=i?k[i-1]:1;
@@ -476,7 +599,7 @@ function tick(t){
   const raw=clamp((scrollY-top0())/step,0,END),target=calm?settle(raw):raw,dt=Math.min(50,t-t0||16);t0=t;
   cur=cur<0||Math.abs(target-cur)>2.4?target:cur+(target-cur)*(1-Math.exp(-dt/(calm?130:70)));
   if(Math.abs(target-cur)<(calm?.004:.0008))cur=target;
-  draw(cur);raf=cur===target?0:requestAnimationFrame(tick);
+  draw(cur);const busy=shine(cur,dt);raf=cur===target&&!busy?0:requestAnimationFrame(tick);
 }
 const wake=()=>{if(!raf){t0=performance.now();raf=requestAnimationFrame(tick)}};
 const rest=()=>{clearTimeout(idle);if(!touch)idle=setTimeout(()=>{calm=true;wake()},150)};
