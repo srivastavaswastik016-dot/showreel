@@ -20,13 +20,15 @@ document.documentElement.classList.add('js');
 :root{
   /* three colours, all from the work: the film's black, its lamplight, and the deep red shared by Indya, Silchic and Urban Soule */
   --black:#050505;--lamp:#f3d69b;--red:#8c1420;
-  --bg:var(--lamp);--ink:var(--black);--soft:#443b2c;--on:var(--red);--onink:var(--lamp);--well:color-mix(in srgb,var(--black) 10%,var(--lamp));
+  --bg:var(--lamp);--ink:var(--black);--soft:#3a3224;--on:var(--red);--onink:var(--lamp);--well:rgba(5,5,5,.1);
+  --grain:url(img/grain.png) 0 0/150px;   /* film grain, for backgrounds only: never over a film or an image */
+  --leaf:url(img/gold.webp);              /* satin gold, seamless */
   --pad:max(4.5vw,20px);
   --out:cubic-bezier(.2,.8,.2,1);
   --spring:linear(0,.24 7%,.72 17%,.98 25%,1.07 33%,1.06 41%,1.01 53%,.99 64%,1);
   color-scheme:light;
 }
-.photos,.room{--bg:var(--black);--ink:var(--lamp);--soft:#b59f74;--on:var(--lamp);--onink:var(--black);--well:color-mix(in srgb,var(--lamp) 16%,var(--black))}
+.photos,.room{--bg:var(--black);--ink:var(--lamp);--soft:#b59f74;--on:var(--lamp);--onink:var(--black);--well:rgba(243,214,155,.16)}
 ::selection{background:var(--red);color:var(--lamp)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -65,9 +67,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* ---------- header ---------- */
 .bar{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:26px;height:60px;padding-inline:var(--pad);color:var(--black);transition:color .3s}
-.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lamp);opacity:0;transition:opacity .25s}
+.bar::before{content:"";position:absolute;inset:0 0 -14px;z-index:-1;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);opacity:0;transition:opacity .25s}
 .bar.solid::before{opacity:1}
-.bar.dark{color:var(--lamp)}.bar.dark::before{background:var(--black)}
+.bar.dark{color:var(--lamp)}
 .bar .me{margin-right:auto;white-space:nowrap;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;transition:opacity .35s}
 .live .bar.top .me{opacity:0;pointer-events:none}
 .bar nav{display:flex;gap:24px;order:2}
@@ -78,8 +80,23 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 #hodi{mix-blend-mode:lighten}
 
+/* ---------- surfaces: satin gold under lamplight, and grain on every ground ---------- */
+.stage{background:var(--grain),
+  linear-gradient(114deg,rgba(255,240,203,0) 4%,rgba(255,240,203,.62) 27%,rgba(255,240,203,0) 50%,rgba(206,145,54,.26) 80%,rgba(206,145,54,.38) 100%),
+  var(--leaf) 0 0/600px,var(--lamp)}
+.about{background:var(--grain),
+  radial-gradient(70% 34% at 16% 38%,rgba(255,240,203,.62),rgba(255,240,203,0)),
+  radial-gradient(62% 40% at 100% 58%,rgba(206,145,54,.34),rgba(206,145,54,0)),
+  var(--leaf) 0 100%/600px,var(--lamp)}
+.bar::before{background:var(--leaf) 0 0/600px,var(--lamp)}
+.hall+.hall{background:var(--grain),var(--leaf) 0 0/600px,var(--lamp)}
+.hero,.photos,.room,.wipe.leaves,.hall,.bar.dark::before{background:var(--grain),var(--black)}
+.contact{background:var(--grain),radial-gradient(120% 90% at 20% 0,rgba(176,32,46,.5),rgba(176,32,46,0) 60%),var(--red)}
+#light{mix-blend-mode:lighten}
+.live .wipe video{position:absolute;left:-1px;top:-1px;width:calc(100% + 2px);height:calc(100% + 2px);max-width:none}
+
 /* ---------- plain layout (no script, or reduced motion) ---------- */
-.hero{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:100svh;background:var(--black);color:var(--lamp)}
+.hero{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:100svh;color:var(--lamp)}
 .film{position:relative;min-height:0}
 .film video{position:absolute;left:0;right:0;top:14px;margin-inline:auto;width:auto;height:calc(100% + 9svh);aspect-ratio:16/9;max-width:100%;object-fit:contain;--v:linear-gradient(#000 74%,transparent 98%);--h:linear-gradient(90deg,transparent,#000 11% 92%,transparent);-webkit-mask-image:var(--v),var(--h);-webkit-mask-composite:source-in;mask-image:var(--v),var(--h);mask-composite:intersect}
 .copy{position:relative;z-index:3;pointer-events:none;padding:0 var(--pad) max(26px,env(safe-area-inset-bottom))}
@@ -90,7 +107,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .copy a{pointer-events:auto}
 .ghost{display:none}
 @media(orientation:portrait) and (max-width:1100px){
-  .film video{top:56px;width:100%;height:calc(100% - 56px);aspect-ratio:auto;-webkit-mask-image:none;mask-image:none}
+  .film video{top:56px;bottom:0;width:100%;height:auto;margin-block:auto;--v:linear-gradient(transparent,#000 13% 87%,transparent);--h:none;-webkit-mask-image:var(--v);-webkit-mask-composite:source-over;mask-image:var(--v)}
   .name{font-size:min(23.6vw,17svh);line-height:.84}
   .name span{display:block}
   .copy .row{flex-direction:column;align-items:flex-start}
@@ -107,7 +124,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .txt .k{margin-top:16px;font-weight:500}
 .txt .big+.d{margin-top:14px!important}
 .txt .d{margin-top:4px;color:var(--soft);max-width:40ch}
-.photos{background:var(--bg);color:var(--ink)}
+.photos{color:var(--ink)}
 .panes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .ph{position:relative;flex:var(--k) 1 calc(var(--k)*250px);aspect-ratio:var(--k);border-radius:12px;overflow:hidden}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -124,11 +141,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @keyframes lightup{to{background-position:0% 0}}
 .live .reels,.live .photos{padding:0}
 .live .photos{background:none}
-.live .room{display:block;position:absolute;inset:0 0 -140px;z-index:5;background:var(--black);visibility:hidden;will-change:clip-path}
+.live .room{display:block;position:absolute;inset:0 0 -140px;z-index:5;visibility:hidden;will-change:clip-path}
 .live .reel{display:contents}
 .live .shot{position:absolute;left:var(--px);top:var(--py);width:var(--pw);height:var(--ph);aspect-ratio:auto;background:none;visibility:hidden;transition:transform .6s var(--spring)}
 .live .shot.paused{transform:scale(.965)}
-.live .wipe{position:absolute;inset:0;background:var(--black);will-change:clip-path}
+.wipe{background:var(--black)}
+.live .wipe{position:absolute;inset:0;will-change:clip-path}
 .live .txt{position:absolute;left:var(--pad);width:var(--tw);bottom:var(--tb);z-index:8;pointer-events:none}
 .live .txt>*{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(.5em);transition:opacity .22s,clip-path .3s var(--out),transform .3s var(--out)}
 .live .txt.on>*{opacity:1;clip-path:inset(-10% -10% -20% -10%);transform:none;transition:opacity .4s .16s,clip-path .7s .16s var(--out),transform .7s .16s var(--out)}
@@ -157,8 +175,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* ---------- about ---------- */
 .track{position:relative;z-index:0}
-.hall{position:relative;z-index:1;background:var(--black)}.hall+.hall{background:var(--lamp)}
-.about{background:var(--lamp);min-height:100svh;overflow:clip;display:grid;align-content:start;grid-template-columns:var(--ac,minmax(0,.62fr)) minmax(0,1fr);gap:36px clamp(32px,6vw,96px);padding:clamp(88px,16svh,170px) var(--pad) clamp(110px,20svh,220px)}
+.hall{position:relative;z-index:1}
+.about{min-height:100svh;overflow:clip;display:grid;align-content:start;grid-template-columns:var(--ac,minmax(0,.62fr)) minmax(0,1fr);gap:36px clamp(32px,6vw,96px);padding:clamp(88px,16svh,170px) var(--pad) clamp(110px,20svh,220px)}
 .about .side{align-self:start}
 .panels.solo{display:grid}
 .panels.solo>*{grid-area:1/1}
@@ -176,7 +194,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 }
 
 /* ---------- contact: lights down again ---------- */
-.contact{position:relative;display:grid;align-content:space-between;gap:56px;min-height:100svh;overflow:clip;padding:112px var(--pad) max(28px,env(safe-area-inset-bottom));background:var(--red);color:var(--lamp)}
+.contact{position:relative;display:grid;align-content:space-between;gap:56px;min-height:100svh;overflow:clip;padding:112px var(--pad) max(28px,env(safe-area-inset-bottom));color:var(--lamp)}
 .contact h2{font-size:min(15.4vw,31svh)}
 .contact .say{margin-top:clamp(22px,3.4vw,40px);max-width:46ch;font-size:clamp(18px,1.6vw,21px);color:#f0d2a0}
 .contact .acts{margin-top:30px;flex-wrap:wrap;gap:14px 26px}
@@ -422,7 +440,7 @@ function draw(p){
   /* 3. the black of the last film fills the room, and the photos come up through its frame.
         The frame takes the shape of each photo, so every photo is shown whole. */
   const o=io(inv(OPEN,OPEN+.45,p)),ot=mix(P.y,0,io(inv(OPEN+.12,OPEN+.6,p))),full=o===1&&ot===0,k=PCUT.map(c=>io(inv(c,c+.4,p)));
-  vis(room,o>0);if(o>0)room.style.clipPath=!full?`inset(${ot}px ${mix(W-P.x-P.w,0,o)}px ${mix(H-P.y-P.h+140,0,o)}px ${mix(P.x,0,o)}px round ${R*(1-o)}px)`:'none';
+  vis(room,o>0);wipes[3].classList.toggle('leaves',o>0);if(o>0)room.style.clipPath=!full?`inset(${ot}px ${mix(W-P.x-P.w,0,o)}px ${mix(H-P.y-P.h+140,0,o)}px ${mix(P.x,0,o)}px round ${R*(1-o)}px)`:'none';
   const pv=b>0;vis(panes,pv);
   if(pv){
     let F=blend(P,Q[0],b),n=0;k.forEach((t,i)=>{if(t>0){F=blend(Q[i],Q[i+1],t);n=i+(t>.5)}});
