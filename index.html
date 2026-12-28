@@ -5,230 +5,451 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Swastik Srivastava showreel</title>
 <meta name="description" content="Swastik Srivastava, video editor and AI video creator in Greater Noida. Product films, AI ad films and motion graphics.">
-<meta name="claude:search" content="A clean, light portfolio site for a video editor and AI video creator. Opens on his 60-second film with his name set large below it, then vertical reels that play on the page (two AI ad films, a fashion reel, a logo reveal), product photography, experience, tools and contact details.">
+<meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<script>
+/* the pinned, scroll-driven layout is switched on here; without it the page is a plain readable column */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&CSS.supports('clip-path','inset(0 round 1px)')&&CSS.supports('height','1svh'))document.documentElement.classList.add('live');
+document.documentElement.classList.add('js');
+</script>
 <style>
+@property --l{syntax:"<length>";inherits:true;initial-value:0px}
+@property --r{syntax:"<length>";inherits:true;initial-value:0px}
 :root{
-  --paper:#eceef0;      /* cool light grey, like a lightbox before the film goes on */
-  --sheet:#f7f8f9;      /* raised surfaces */
-  --ink:#1d222b;        /* slate ink */
-  --soft:#5d6470;       /* secondary text */
-  --rule:#d3d7dc;       /* hairlines */
-  --tungsten:#e2a03a;   /* warm light, used only for the light sweep and focus */
+  --film:#050505;       /* the exact black of the opening film, so the hero and the film are one surface */
+  --paper:#eceef0;      /* lights up: cool lightbox grey */
+  --ink:#1d222b;
+  --soft:#5d6470;
+  --lamp:#f3d9a4;       /* warm light, only on things that are switched on */
+  --pad:max(4.5vw,20px);
+  --out:cubic-bezier(.2,.8,.2,1);
+  --spring:linear(0,.24 7%,.72 17%,.98 25%,1.07 33%,1.06 41%,1.01 53%,.99 64%,1);
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#15181d;--sheet:#1c2027;--ink:#e9ebee;--soft:#9aa1ac;--rule:#2c323b;--tungsten:#f0b453;color-scheme:dark}}
-[data-theme=dark]{--paper:#15181d;--sheet:#1c2027;--ink:#e9ebee;--soft:#9aa1ac;--rule:#2c323b;--tungsten:#f0b453;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:68px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,video{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--tungsten);outline-offset:3px;border-radius:3px}
-.w{max-width:1200px;margin:0 auto;padding-inline:max(4.5vw,20px)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.big{font-weight:700;font-stretch:75%;letter-spacing:-.025em;line-height:.88}
 
-/* header */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.top .w{display:flex;align-items:center;gap:26px;height:60px}
-.top .me{margin-right:auto;font-weight:600;font-size:15px;text-decoration:none}
-.top nav{display:flex;gap:22px}
-.top nav a{font-size:15px;color:var(--soft);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.top nav a:hover{color:var(--ink)}
-@media(max-width:520px){.top nav a.opt{display:none}}
+/* ---------- squeeze: the one motion every control shares ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:25px;font-weight:500;text-decoration:none;white-space:nowrap;transition:transform .55s var(--spring)}
+.btn:active{transform:scale(.95,.86);transition-duration:.09s}
+.lit{background:#fff;color:var(--film)}
+.txtlink{font-weight:500;text-underline-offset:5px;text-decoration-thickness:1px;min-height:44px;display:inline-flex;align-items:center}
 
-/* hero: the film, then the name set across the full width */
-.hero{padding-top:clamp(12px,2vw,24px)}
-.film{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0d0f12}
-.film video{width:100%;height:100%;object-fit:cover;cursor:pointer}
-.snd{position:absolute;right:14px;bottom:14px;min-height:42px;padding:0 16px;border:0;border-radius:21px;background:rgba(14,16,20,.62);color:#fff;font:500 14px "Instrument Sans",sans-serif;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.snd:hover{background:rgba(14,16,20,.8)}
-.name{margin:clamp(18px,3vw,34px) 0 0;font-weight:700;font-stretch:75%;line-height:.86;letter-spacing:-.025em;font-size:clamp(54px,13.4vw,172px);white-space:nowrap}
-.name span{display:block;background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 42%,var(--tungsten) 50%,var(--ink) 58%,var(--ink) 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:sweep 2.6s cubic-bezier(.3,.1,.2,1) .6s 1 both}
-.name span+span{animation-delay:.85s}
-/* one light sweep across the name on load, echoing the film */
-@keyframes sweep{from{background-position:100% 0}to{background-position:0% 0}}
-.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:end;margin-top:clamp(22px,3.5vw,40px);padding-bottom:clamp(48px,7vw,96px);border-bottom:1px solid var(--rule)}
-@media(max-width:780px){.intro{grid-template-columns:minmax(0,1fr)}}
-.intro p{margin:0;font-size:clamp(19px,2vw,23px);line-height:1.45;max-width:34ch}
-.act{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.b{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;border:1px solid var(--ink);font-weight:500;font-size:16px;text-decoration:none}
-.b.f{background:var(--ink);color:var(--paper)}
-.b:not(.f):hover{background:var(--sheet)}
-.act small{font-size:15px;color:var(--soft)}
+.switch.away{opacity:0;visibility:hidden}
+.switch{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:15px;transition:opacity .35s,visibility .35s}
+.switch .tr{position:relative;width:48px;height:28px;border-radius:14px;background:color-mix(in srgb,currentColor 24%,transparent);transition:background .3s}
+.switch .kn{position:absolute;top:3px;bottom:3px;left:3px;right:23px;border-radius:11px;background:currentColor;transition:left .5s var(--out),right .22s var(--out),background .3s}
+.switch:active .kn{right:15px;top:5px;bottom:5px}
+.switch[aria-checked=true] .kn{left:23px;right:3px;background:var(--lamp);transition:left .5s var(--out),right .22s var(--out),background .3s}
+.switch[aria-checked=false] .kn{transition:left .22s var(--out),right .5s var(--out),background .3s}
+.switch[aria-checked=true]:active .kn{left:15px;right:3px}
+.switch[aria-checked=true] .tr{background:var(--ink)}
+.dark .switch[aria-checked=true] .tr{background:rgba(255,255,255,.3)}
+.switch:disabled{opacity:.45;cursor:default}
 
-/* section heads */
-.sec{padding-block:clamp(56px,8vw,104px)}
-.hd{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,36px)}
-.hd h2{margin:0;font-weight:700;font-stretch:80%;font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.02em}
-.hd p{margin:0;color:var(--soft);font-size:16px;max-width:42ch}
+.seg{position:relative;display:inline-flex;padding:4px;border-radius:26px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.seg button,.seg .top span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;font-size:16px;font-weight:500;white-space:nowrap}
+.seg .top{position:absolute;inset:4px;display:flex;background:var(--ink);color:var(--paper);pointer-events:none;clip-path:inset(0 var(--r) 0 var(--l) round 22px);transition:--l .5s var(--out),--r .5s var(--out)}
+.seg .top.fwd{transition:--l .56s var(--out),--r .24s var(--out)}
+.seg .top.back{transition:--l .24s var(--out),--r .56s var(--out)}
 
-/* reels: vertical films in a row, the way they are watched */
-.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
-@media(max-width:960px){.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * max(4.5vw,20px));padding-inline:max(4.5vw,20px);scroll-padding-inline:max(4.5vw,20px)}.reels::-webkit-scrollbar{display:none}.reel{flex:0 0 min(68vw,300px);scroll-snap-align:start}}
-.reel .fr{position:relative;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#0d0f12}
-.reel video{width:100%;height:100%;object-fit:cover;cursor:pointer}
-.reel .snd{right:10px;bottom:10px;min-height:40px;padding:0 14px;font-size:13px}
-.reel .tm{position:absolute;left:10px;top:10px;font-size:13px;font-weight:500;color:#fff;background:rgba(14,16,20,.5);padding:3px 9px;border-radius:12px;font-variant-numeric:tabular-nums}
-.reel h3{margin:14px 0 2px;font-size:19px;font-weight:600;line-height:1.25}
-.reel .k{margin:0;color:var(--soft);font-size:14px}
-.reel p.d{margin:8px 0 0;font-size:15px;color:var(--soft);line-height:1.5}
+/* ---------- header ---------- */
+.bar{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:26px;height:60px;padding-inline:var(--pad);color:var(--ink);transition:color .3s}
+.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paper);opacity:0;transition:opacity .25s}
+.bar.solid::before{opacity:1}
+.bar.dark{color:#fff}
+.bar .me{margin-right:auto;white-space:nowrap;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;transition:opacity .35s}
+.live .bar.top .me{opacity:0;pointer-events:none}
+.bar nav{display:flex;gap:24px;order:2}
+.bar nav a{font-size:15px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;opacity:.72;transition:opacity .2s}
+.bar nav a:hover{opacity:1}
+@media(max-width:819px){.bar nav a:not(.keep){display:none}.bar{gap:18px}}
+@media(max-width:374px){.bar nav{display:none}}
 
-/* photos */
-.ph{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(120px,15vw,200px);gap:clamp(8px,1.2vw,14px)}
-.ph figure{margin:0;overflow:hidden;border-radius:6px;background:var(--sheet)}
-.ph img{width:100%;height:100%;object-fit:cover}
-.ph .a{grid-column:span 3;grid-row:span 2}.ph .b2{grid-column:span 3;grid-row:span 1}.ph .c{grid-column:span 2}
-@media(max-width:700px){.ph{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}.ph .a{grid-column:span 2;grid-row:span 2}.ph .b2,.ph .c{grid-column:span 1;grid-row:span 1}}
+/* ---------- plain layout (no script, or reduced motion) ---------- */
+.hero{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:100svh;background:var(--film);color:#fff}
+.film{position:relative;min-height:0}
+.film video{position:absolute;left:0;top:14px;width:100%;height:calc(100% + 9svh);max-width:none;object-fit:contain;-webkit-mask-image:linear-gradient(#000 74%,transparent 98%),linear-gradient(90deg,transparent calc(50% - 81svh),#000 calc(50% - 70svh) calc(50% + 70svh),transparent calc(50% + 81svh));-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 74%,transparent 98%),linear-gradient(90deg,transparent calc(50% - 81svh),#000 calc(50% - 70svh) calc(50% + 70svh),transparent calc(50% + 81svh));mask-composite:intersect}
+.copy{position:relative;z-index:3;pointer-events:none;padding:0 var(--pad) max(26px,env(safe-area-inset-bottom))}
+.name{font-size:min(12.35vw,30svh);white-space:nowrap;margin-left:-.04em}
+.copy .row{display:flex;align-items:center;justify-content:space-between;gap:20px 48px;margin-top:clamp(18px,2.6svh,30px)}
+.copy .row p{max-width:58ch;color:rgba(255,255,255,.76)}
+.acts{display:flex;align-items:center;gap:22px;flex:none}
+.copy a{pointer-events:auto}
+.ghost{display:none}
+@media(orientation:portrait) and (max-width:1100px){
+  .film video{top:56px;height:calc(100% - 56px);-webkit-mask-image:none;mask-image:none}
+  .name{font-size:min(23.6vw,17svh);line-height:.84}
+  .name span{display:block}
+  .copy .row{flex-direction:column;align-items:flex-start}
+}
+.reels,.photos{padding:clamp(56px,8vw,104px) var(--pad)}
+.reel{display:grid;grid-template-columns:min(46vw,340px) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:end;margin-bottom:clamp(48px,7vw,96px)}
+.shot{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--film)}
+.shot video{width:100%;height:100%;object-fit:cover}
+.tap{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.tap:focus-visible{outline-offset:-6px;outline-color:#fff}
+.tap svg{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;fill:#fff;opacity:0;transform:scale(.7);transition:opacity .2s,transform .5s var(--spring);filter:drop-shadow(0 1px 8px rgba(0,0,0,.45))}
+.paused .tap svg{opacity:1;transform:none}
+.txt h3,.txt h2{font-size:clamp(32px,min(4.6vw,9svh),70px);text-wrap:balance}
+.txt .k{margin-top:16px;font-weight:500}
+.txt .big+.d{margin-top:14px!important}
+.txt .d{margin-top:4px;color:var(--soft);max-width:40ch}
+.panes{display:flex;gap:0;height:min(72svh,640px);margin-top:28px}
+.pane{position:relative;flex:1 1 0;overflow:hidden;clip-path:inset(0 3px round 12px)}
+.pane img{width:100%;height:100%;object-fit:cover}
+.pane.fit img{object-fit:contain}
+.ctl{display:none}
 
-/* about */
-.ab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(40px,7vw,96px)}
-@media(max-width:820px){.ab{grid-template-columns:minmax(0,1fr)}}
-.ab h2{margin:0 0 22px;font-weight:700;font-stretch:80%;font-size:clamp(28px,3.4vw,38px);letter-spacing:-.015em;line-height:1.05}
-.job{display:grid;grid-template-columns:140px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--rule)}
-@media(max-width:480px){.job{grid-template-columns:minmax(0,1fr);gap:2px}}
-.job time{color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums}
-.job h3{margin:0;font-size:17px;font-weight:600;line-height:1.35}
-.job p{margin:3px 0 0;color:var(--soft);font-size:15px}
-.sk{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--rule)}
-.sk h3{margin:0;font-size:15px;font-weight:600}
-.sk p{margin:0;color:var(--soft);font-size:15px}
+/* ---------- live layout: one frame that everything passes through ---------- */
+.live .stage{position:sticky;top:0;height:100svh;overflow-x:clip}
+.live .hero{position:absolute;inset:0 0 -140px;padding-bottom:140px;min-height:0;z-index:1;will-change:clip-path}
+.live .ghost{position:absolute;inset:0;z-index:0;display:grid;grid-template-rows:minmax(0,1fr) auto;color:var(--ink);pointer-events:none}
+.live .ghost .row{visibility:hidden}
+.live .name.lightup{background:linear-gradient(100deg,#fff 0 42%,var(--lamp) 49%,#26221b 55% 100%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:lightup 2.1s .25s cubic-bezier(.35,.1,.25,1) both}
+@keyframes lightup{to{background-position:0% 0}}
+.live .reels,.live .photos{padding:0}
+.live .reel{display:contents}
+.live .shot{position:absolute;left:var(--px);top:var(--py);width:var(--pw);height:var(--ph);aspect-ratio:auto;background:none;visibility:hidden;transition:transform .6s var(--spring)}
+.live .shot.paused{transform:scale(.965)}
+.live .wipe{position:absolute;inset:0;background:var(--film);will-change:clip-path}
+.live .txt{position:absolute;left:var(--pad);width:var(--tw);bottom:var(--tb);z-index:8;pointer-events:none}
+.live .txt>*{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(.5em);transition:opacity .22s,clip-path .3s var(--out),transform .3s var(--out)}
+.live .txt.on>*{opacity:1;clip-path:inset(-10% -10% -20% -10%);transform:none;transition:opacity .4s .16s,clip-path .7s .16s var(--out),transform .7s .16s var(--out)}
+.live .txt.on>.k{transition-delay:.22s}.live .txt.on>.d{transition-delay:.26s}
+.live .ctl{position:absolute;left:var(--pad);bottom:var(--cb);z-index:9;display:block;opacity:0;visibility:hidden;transform:scale(.94,.8);transition:opacity .25s,transform .3s var(--out),visibility 0s .3s}
+.live .ctl.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s .1s,transform .6s .1s var(--spring)}
+.live .panes{position:absolute;left:var(--lx);top:var(--ly);width:var(--lw);height:var(--lh);margin:0;z-index:5;visibility:hidden;will-change:clip-path}
+.live .pane{flex:.0001 1 0;transition:flex-grow .85s var(--out)}
+.live .pane.in{flex-grow:1}.live .pane.in.open{flex-grow:2.7}
+.live .panes.duo .pane.in.open{flex-grow:1.5}
+.live .pane:not(.in){visibility:hidden;transition:flex-grow .85s var(--out),visibility 0s .85s}
+.live .pane img{position:absolute;inset:0}
+@media(orientation:portrait) and (max-width:1100px){
+  .live .panes,.panes{flex-direction:column}
+  .pane{clip-path:inset(3px 0 round 12px)}
+  .live .txt h3,.live .txt h2{font-size:clamp(26px,7.6vw,36px);line-height:.95}
+  .live .txt .k{margin-top:8px;font-size:15px}
+  .live .txt .d{margin-top:0;font-size:15px;line-height:1.4}
+  .live .txt{top:var(--tt);bottom:auto}
+  .live .ctl{right:var(--pad)}
+  .live .ctl .seg{display:flex}
+  .live .ctl .seg button,.live .ctl .seg .top span{flex:1 1 auto;padding:0 8px;font-size:15px}
+}
+@media(orientation:portrait) and (max-width:1100px) and (max-height:640px){
+  .live .reel .d{display:none}
+}
+@media(orientation:portrait) and (max-width:1100px) and (min-width:600px){
+  .live .txt{text-align:center}.live .txt .d{margin-inline:auto;max-width:54ch}
+  .live .ctl{display:flex;justify-content:center}
+  .live .ctl .seg button,.live .ctl .seg .top span{padding:0 20px;font-size:16px}
+}
 
-/* contact */
-.ct{border-top:1px solid var(--rule)}
-.ct h2{margin:0;font-weight:700;font-stretch:75%;font-size:clamp(44px,8vw,104px);line-height:.92;letter-spacing:-.025em;max-width:12ch}
-.ct>.w>p{margin:22px 0 0;color:var(--soft);font-size:18px;max-width:46ch}
-.lines{margin:clamp(28px,4vw,48px) 0 0;padding:0;list-style:none}
-.lines li{border-top:1px solid var(--rule)}
-.lines li:last-child{border-bottom:1px solid var(--rule)}
-.lines a{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:baseline;padding:18px 0;text-decoration:none;min-height:60px}
-.lines span{color:var(--soft);font-size:15px}
-.lines strong{font-weight:500;font-size:clamp(18px,2.2vw,24px);overflow-wrap:anywhere}
-.lines a:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-@media(max-width:480px){.lines a{grid-template-columns:minmax(0,1fr);gap:0}}
-footer{padding:26px 0 44px;color:var(--soft);font-size:14px}
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:var(--ac,minmax(0,.62fr)) minmax(0,1fr);gap:36px clamp(32px,6vw,96px);padding:clamp(88px,16svh,170px) var(--pad) clamp(110px,20svh,220px)}
+.about .side{position:sticky;top:92px;align-self:start}
+.panels.solo{display:grid}
+.panels.solo>*{grid-area:1/1}
+:root:not(.js) :is(.side,.switch){visibility:hidden}
+.panels.solo>[hidden]{display:block;visibility:hidden}
+.rowx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 28px;align-items:baseline;padding-bottom:clamp(26px,4svh,42px)}
+.rowx h3{font-weight:700;font-stretch:80%;letter-spacing:-.015em;line-height:1.08;font-size:clamp(23px,2.5vw,36px)}
+.rowx time{color:var(--soft);font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rowx p{grid-column:1;color:var(--soft);max-width:52ch}
+@media(max-width:819px){
+  .about{grid-template-columns:minmax(0,1fr)}
+  .about .side{position:static}
+  .rowx{grid-template-columns:minmax(0,1fr)}
+  .rowx time{order:3;font-size:15px}
+}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.name span{animation:none;-webkit-text-fill-color:var(--ink);background:none}}
+/* ---------- contact: lights down again ---------- */
+.contact{position:relative;display:grid;align-content:space-between;gap:56px;min-height:100svh;overflow:clip;padding:112px var(--pad) max(28px,env(safe-area-inset-bottom));background:var(--film);color:#fff}
+.contact h2{font-size:min(15.4vw,31svh)}
+.contact .say{margin-top:clamp(22px,3.4vw,40px);max-width:46ch;font-size:clamp(18px,1.6vw,21px);color:rgba(255,255,255,.76)}
+.contact .acts{margin-top:30px;flex-wrap:wrap;gap:14px 26px}
+.contact .foot{display:flex;flex-wrap:wrap;gap:4px 30px;align-items:center}
+.contact .foot span{margin-left:auto;color:rgba(255,255,255,.6);font-size:15px}
+@media(max-width:819px){.contact h2{font-size:min(21vw,16svh)}.contact .foot span{margin-left:0;width:100%;margin-top:10px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="w">
+<header class="bar dark top" id="bar">
   <a class="me" href="#top">Swastik Srivastava</a>
-  <nav aria-label="Sections"><a class="opt" href="#work">Work</a><a class="opt" href="#photos">Photos</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-</div></header>
+  <nav aria-label="Sections"><a href="#work">Work</a><a href="#photos">Photos</a><a href="#about">About</a><a class="keep" href="#contact">Contact</a></nav>
+  <button class="switch" id="sound" type="button" role="switch" aria-checked="false"><span class="lab">Sound</span><span class="tr"><span class="kn"></span></span></button>
+</header>
 
-<main id="top">
-<section class="hero"><div class="w">
-  <div class="film">
-    <video id="light" src="vid/light.mp4" poster="vid/light.webp" muted loop playsinline preload="metadata" aria-label="A 60-second film about Swastik's work: photography, editing, motion and AI video"></video>
-    <button class="snd" data-v="light" aria-pressed="false">Sound on</button>
-  </div>
-  <h1 class="name"><span>Swastik</span><span>Srivastava</span></h1>
-  <div class="intro">
-    <p>I'm a video editor and AI video creator in Greater Noida. I shoot and edit product films for fashion brands, and make ad films with AI from script to final cut.</p>
-    <div class="act">
-      <div class="btns"><a class="b f" href="mailto:srivastavaswastik016@gmail.com">Email me</a><a class="b" href="https://www.linkedin.com/in/swastik-srivastava-ba008219b">LinkedIn</a></div>
-      <small>Looking for full-time, hybrid or remote video editor roles.</small>
+<main>
+<div class="track" id="top">
+ <div class="stage" id="stage">
+
+  <section class="hero" id="hero" aria-label="Introduction">
+    <div class="film" id="filmbox">
+      <video id="light" src="vid/light.mp4" muted loop playsinline autoplay preload="auto" aria-label="A 60-second film about Swastik's work: photography, editing, motion and AI video"></video>
+      <button class="tap" type="button" aria-label="Pause the opening film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.8l11-7.4c.6-.4.6-1.2 0-1.6l-11-7.4c-.7-.5-1.6 0-1.6.8z"/></svg></button>
+    </div>
+    <div class="copy">
+      <h1 class="name big lightup"><span>Swastik</span> <span>Srivastava</span></h1>
+      <div class="row">
+        <p>I'm a video editor and AI video creator in Greater Noida. I shoot and edit product films for fashion brands, and make ad films with AI from script to final cut.</p>
+        <div class="acts"><a class="btn lit" href="mailto:srivastavaswastik016@gmail.com">Email me</a><a class="txtlink" href="#work">See the work</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reels" id="work">
+    <h2 class="vh">Selected work</h2>
+    <article class="reel">
+      <div class="shot"><div class="wipe"><video id="indya" src="vid/indya.mp4" poster="vid/indya.webp" muted loop playsinline preload="metadata" aria-label="House of Indya AI ad film"></video></div></div>
+      <div class="txt"><h3 class="big">House of Indya, one cart</h3><p class="k">AI ad film</p><p class="d">A daughter abroad ticks off her mother's festive list in one order. Made as a job assignment.</p></div>
+    </article>
+    <article class="reel">
+      <div class="shot"><div class="wipe"><video id="saffron" src="vid/saffron.mp4" poster="vid/saffron.webp" muted loop playsinline preload="none" aria-label="Saffron Homes AI ad film"></video></div></div>
+      <div class="txt"><h3 class="big">Saffron Homes, the room follows</h3><p class="k">AI ad film</p><p class="d">A slow morning built around a hand-tufted rug and duvet. Made as a job assignment.</p></div>
+    </article>
+    <article class="reel">
+      <div class="shot"><div class="wipe"><video id="silchic" src="vid/silchic.mp4" poster="vid/silchic.webp" muted loop playsinline preload="none" aria-label="Silchic ethnic wear reel"></video></div></div>
+      <div class="txt"><h3 class="big">Silchic ethnic wear</h3><p class="k">Brand reel</p><p class="d">Shot on location and edited for Instagram.</p></div>
+    </article>
+    <article class="reel">
+      <div class="shot"><div class="wipe"><video id="hodi" data-silent data-from="5.4" src="vid/hodi-logo.mp4" poster="vid/hodi-logo.webp" muted loop playsinline preload="none" aria-label="Hodi logo reveal"></video></div></div>
+      <div class="txt"><h3 class="big">Hodi, coming soon</h3><p class="k">Motion graphics</p><p class="d">A launch teaser that resolves into the gold Hodi logo, made in After Effects.</p></div>
+    </article>
+    <div class="ctl" id="filmctl"><div class="seg" role="group" aria-label="Choose a film"><button type="button">Indya</button><button type="button">Saffron</button><button type="button">Silchic</button><button type="button">Hodi</button></div></div>
+  </section>
+
+  <section class="photos" id="photos">
+    <div class="txt"><h2 class="big">Product photography</h2><p class="d">Shot in the studio and on location.</p></div>
+    <div class="panes" id="panes">
+      <button class="pane" type="button" data-g="0"><img src="img/jungle.webp" alt="Pink python-print Hodi handbag on a mossy log" style="object-position:59% 50%"></button>
+      <button class="pane" type="button" data-g="0"><img src="img/wood.webp" alt="Hodi handbag on driftwood in a studio set" style="object-position:66% 42%"></button>
+      <button class="pane" type="button" data-g="0"><img src="img/xmas.webp" alt="Hodi Christmas campaign visual" style="object-position:50% 68%"></button>
+      <button class="pane fit" type="button" data-g="1" style="background:#fff"><img src="img/raman1.webp" alt="Raman Bags school backpack, studio shot"></button>
+      <button class="pane fit" type="button" data-g="1" style="background:#fff"><img src="img/raman2.webp" alt="Raman Bags backpack, studio shot"></button>
+      <button class="pane fit" type="button" data-g="2" style="background:#71282a"><img src="img/urban.webp" alt="Urban Soule product banner"></button>
+    </div>
+    <div class="ctl" id="photoctl"><div class="seg" role="group" aria-label="Choose a brand"><button type="button">Hodi</button><button type="button">Raman Bags</button><button type="button">Urban Soule</button></div></div>
+  </section>
+
+ </div>
+</div>
+
+<section class="about" id="about">
+  <h2 class="vh">About</h2>
+  <div class="side"><div class="seg" id="tabs" role="tablist" aria-label="About Swastik"><button type="button" role="tab" id="t0" aria-controls="p0">Experience</button><button type="button" role="tab" id="t1" aria-controls="p1">Tools</button></div></div>
+  <div class="panels" id="panels">
+    <div id="p0" role="tabpanel" aria-labelledby="t0">
+      <div class="rowx"><h3>Video Editor II, Acadecraft</h3><time>Oct 2026 to now</time></div>
+      <div class="rowx"><h3>AI Video Editor, Fausto</h3><time>May to Aug 2026</time><p>AI product videos for footwear campaigns.</p></div>
+      <div class="rowx"><h3>Videographer and editor, Hodi Fashion</h3><time>Jan 2025 to May 2026</time><p>Product videos and photos for Hodi Bags, Silchic, Mr. Choice and Urban Soule.</p></div>
+      <div class="rowx"><h3>Video and product photography, Raman Bags</h3><time>Jan to Dec 2024</time><p>Shoots, edits and e-commerce photography.</p></div>
+      <div class="rowx"><h3>BA, VFX and Filmmaking, JIDA</h3><time>2021 to 2024</time><p>2nd place in the photography competition and 3rd place in the 50-hour filmmaking challenge.</p></div>
+    </div>
+    <div id="p1" role="tabpanel" aria-labelledby="t1">
+      <div class="rowx"><h3>Editing</h3><p>Premiere Pro, DaVinci Resolve, colour grading, sound sync and pacing</p></div>
+      <div class="rowx"><h3>Motion</h3><p>After Effects, typography animation, infographics and logo reveals</p></div>
+      <div class="rowx"><h3>AI video</h3><p>Google Flow, ElevenLabs, Magnific, Freepik, Gemini and Figma AI storyboards</p></div>
+      <div class="rowx"><h3>Production</h3><p>Direction, videography, product photography and lighting</p></div>
+      <div class="rowx"><h3>Design</h3><p>Photoshop, Lightroom, Illustrator and Canva</p></div>
     </div>
   </div>
-</div></section>
+</section>
 
-<section class="sec" id="work"><div class="w">
-  <div class="hd"><h2>Selected work</h2><p>Tap a film to pause it. Each one has its own sound button.</p></div>
-  <div class="reels">
-    <article class="reel">
-      <div class="fr"><video id="indya" src="vid/indya.mp4" poster="vid/indya.webp" muted loop playsinline preload="metadata" aria-label="House of Indya AI ad film"></video><span class="tm">0:36</span><button class="snd" data-v="indya" aria-pressed="false">Sound on</button></div>
-      <h3>House of Indya, one cart</h3>
-      <p class="k">AI ad film</p>
-      <p class="d">A daughter abroad ticks off her mother's festive list in one order. Made as a job assignment.</p>
-    </article>
-    <article class="reel">
-      <div class="fr"><video id="saffron" src="vid/saffron.mp4" poster="vid/saffron.webp" muted loop playsinline preload="metadata" aria-label="Saffron Homes AI ad film"></video><span class="tm">0:32</span><button class="snd" data-v="saffron" aria-pressed="false">Sound on</button></div>
-      <h3>Saffron Homes, the room follows</h3>
-      <p class="k">AI ad film</p>
-      <p class="d">A slow morning built around a hand-tufted rug and duvet. Made as a job assignment.</p>
-    </article>
-    <article class="reel">
-      <div class="fr"><video id="silchic" src="vid/silchic.mp4" poster="vid/silchic.webp" muted loop playsinline preload="metadata" aria-label="Silchic ethnic wear reel"></video><span class="tm">0:33</span><button class="snd" data-v="silchic" aria-pressed="false">Sound on</button></div>
-      <h3>Silchic ethnic wear</h3>
-      <p class="k">Brand reel</p>
-      <p class="d">Shot on location and edited for Instagram.</p>
-    </article>
-    <article class="reel">
-      <div class="fr"><video id="hodi" src="vid/hodi-logo.mp4" poster="vid/hodi-logo.webp" muted loop playsinline preload="metadata" aria-label="Hodi logo reveal"></video><span class="tm">0:11</span></div>
-      <h3>Hodi, coming soon</h3>
-      <p class="k">Motion graphics</p>
-      <p class="d">A launch teaser that resolves into the gold Hodi logo, made in After Effects.</p>
-    </article>
-  </div>
-</div></section>
-
-<section class="sec" id="photos"><div class="w">
-  <div class="hd"><h2>Product photography</h2><p>Studio and location shoots for Hodi, Urban Soule and Raman Bags.</p></div>
-  <div class="ph">
-    <figure class="a"><img src="img/jungle.webp" alt="Pink python-print Hodi handbag on a mossy log" loading="lazy"></figure>
-    <figure class="b2"><img src="img/wood.webp" alt="Hodi handbag on driftwood in a studio set" loading="lazy"></figure>
-    <figure class="b2"><img src="img/xmas.webp" alt="Hodi Christmas campaign visual" loading="lazy"></figure>
-    <figure class="c"><img src="img/raman1.webp" alt="Raman Bags school backpack, studio shot" loading="lazy"></figure>
-    <figure class="c"><img src="img/raman2.webp" alt="Raman Bags backpack, studio shot" loading="lazy"></figure>
-    <figure class="c"><img src="img/urban.webp" alt="Urban Soule product banner" loading="lazy"></figure>
-  </div>
-</div></section>
-
-<section class="sec" id="about" style="border-top:1px solid var(--rule)"><div class="w ab">
+<section class="contact dark" id="contact">
   <div>
-    <h2>Experience</h2>
-    <div class="job"><time>Oct 2026 to now</time><div><h3>Video Editor II, Acadecraft</h3></div></div>
-    <div class="job"><time>May to Aug 2026</time><div><h3>AI Video Editor, Fausto</h3><p>AI product videos for footwear campaigns.</p></div></div>
-    <div class="job"><time>Jan 2025 to May 2026</time><div><h3>Videographer and editor, Hodi Fashion</h3><p>Product videos and photos for Hodi Bags, Silchic, Mr. Choice and Urban Soule.</p></div></div>
-    <div class="job"><time>Jan to Dec 2024</time><div><h3>Video and product photography, Raman Bags</h3><p>Shoots, edits and e-commerce photography.</p></div></div>
-    <div class="job"><time>2021 to 2024</time><div><h3>BA, VFX and Filmmaking, JIDA</h3><p>2nd place in the photography competition and 3rd place in the 50-hour filmmaking challenge.</p></div></div>
+    <h2 class="big">Have a film<br>to make?</h2>
+    <p class="say">I'm looking for video editor and AI video editor roles, full-time, hybrid or remote. Email or call, and I'll get back to you.</p>
+    <div class="acts"><a class="btn lit" href="mailto:srivastavaswastik016@gmail.com">srivastavaswastik016@gmail.com</a><button class="txtlink" id="copy" type="button" aria-live="polite">Copy address</button></div>
   </div>
-  <div>
-    <h2>Tools</h2>
-    <div class="sk"><h3>Editing</h3><p>Premiere Pro, DaVinci Resolve, colour grading, sound sync and pacing</p></div>
-    <div class="sk"><h3>Motion</h3><p>After Effects, typography animation, infographics and logo reveals</p></div>
-    <div class="sk"><h3>AI video</h3><p>Google Flow, ElevenLabs, Magnific, Freepik, Gemini and Figma AI storyboards</p></div>
-    <div class="sk"><h3>Production</h3><p>Direction, videography, product photography and lighting</p></div>
-    <div class="sk"><h3>Design</h3><p>Photoshop, Lightroom, Illustrator and Canva</p></div>
-  </div>
-</div></section>
-
-<section class="sec ct" id="contact"><div class="w">
-  <h2>Have a film to make?</h2>
-  <p>I'm looking for video editor and AI video editor roles, full-time, hybrid or remote. Email or call, and I'll get back to you.</p>
-  <ul class="lines">
-    <li><a href="mailto:srivastavaswastik016@gmail.com"><span>Email</span><strong>srivastavaswastik016@gmail.com</strong></a></li>
-    <li><a href="tel:+918840108562"><span>Phone</span><strong>+91 88401 08562</strong></a></li>
-    <li><a href="https://www.linkedin.com/in/swastik-srivastava-ba008219b"><span>LinkedIn</span><strong>swastik-srivastava</strong></a></li>
-    <li><a href="https://www.behance.net/swastiksrivast4"><span>Behance</span><strong>swastiksrivast4</strong></a></li>
-  </ul>
-</div></section>
+  <div class="foot"><a class="txtlink" href="tel:+918840108562">+91 88401 08562</a><a class="txtlink" href="https://www.linkedin.com/in/swastik-srivastava-ba008219b">LinkedIn</a><a class="txtlink" href="https://www.behance.net/swastiksrivast4">Behance</a><span>Swastik Srivastava, Greater Noida, India</span></div>
+</section>
 </main>
-<footer><div class="w">Swastik Srivastava, Greater Noida, India</div></footer>
 
 <script>
-{
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const vids=[...document.querySelectorAll('video')];
-const paused=new WeakSet();
-/* films play while on screen, unless someone paused them */
-const io=new IntersectionObserver(es=>es.forEach(e=>{
-  const v=e.target;
-  if(e.isIntersecting&&!RM&&!paused.has(v))v.play().catch(()=>{});
-  else if(!e.isIntersecting)v.pause();
-}),{threshold:.45});
-vids.forEach(v=>{io.observe(v);v.addEventListener('click',()=>{if(v.paused){paused.delete(v);v.play().catch(()=>{})}else{paused.add(v);v.pause()}})});
-/* one film has sound at a time */
-const btns=[...document.querySelectorAll('.snd')];
-btns.forEach(b=>b.addEventListener('click',()=>{
-  const v=document.getElementById(b.dataset.v),on=v.muted;
-  btns.forEach(o=>{const ov=document.getElementById(o.dataset.v);ov.muted=true;o.textContent='Sound on';o.setAttribute('aria-pressed','false')});
-  if(on){v.muted=false;paused.delete(v);v.play().catch(()=>{});b.textContent='Sound off';b.setAttribute('aria-pressed','true')}
-}));
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const LIVE=document.documentElement.classList.contains('live');
+const bar=$('#bar'),track=$('#top'),stage=$('#stage'),hero=$('#hero'),light=$('#light'),filmbox=$('#filmbox');
+const shots=$$('.reel .shot'),wipes=$$('.reel .wipe'),vids=shots.map(s=>$('video',s)),txts=$$('.reel .txt');
+const photos=$('#photos'),ptxt=$('.txt',photos),panes=$('#panes'),pane=$$('.pane',panes),contact=$('#contact');
+const NAMES=['House of Indya film','Saffron Homes film','Silchic reel','Hodi logo reveal'];
+
+/* ---- squeeze controls ---- */
+const squash=el=>{if(LIVE)el.animate([{transform:'none'},{transform:'scaleY(.8)',offset:.35},{transform:'none'}],{duration:460,easing:'cubic-bezier(.3,0,.2,1)'})};
+function segment(el){
+  const btns=$$('button',el),top=document.createElement('span');
+  top.className='top';top.setAttribute('aria-hidden','true');
+  btns.forEach(b=>{const s=document.createElement('span');s.textContent=b.textContent;top.append(s)});
+  el.append(top);
+  let cur=-1;
+  const place=()=>{if(cur<0)return;const b=btns[cur],w=el.clientWidth-8;
+    btns.forEach((x,i)=>{top.children[i].style.cssText=`flex:none;width:${x.offsetWidth}px;padding:0`});
+    top.style.setProperty('--l',b.offsetLeft-4+'px');top.style.setProperty('--r',w-(b.offsetLeft-4)-b.offsetWidth+'px')};
+  const set=i=>{if(i===cur)return;top.classList.toggle('fwd',i>cur);top.classList.toggle('back',i<cur);
+    if(cur>=0)squash(top);cur=i;
+    btns.forEach((b,k)=>b.setAttribute(el.getAttribute('role')==='tablist'?'aria-selected':'aria-pressed',k===i));place()};
+  addEventListener('resize',place);document.fonts&&document.fonts.ready.then(place);
+  return{btns,set,place};
 }
+
+/* ---- sound: one switch for whichever film is on screen ---- */
+const sw=$('#sound');let sound=false,now=light;
+const held=new WeakSet();              /* films someone paused on purpose */
+const wants=new Set();
+function voice(){[light,...vids].forEach(v=>v.muted=!(sound&&v===now));
+  sw.setAttribute('aria-checked',sound);
+  const none=!now||now.hasAttribute('data-silent');sw.disabled=none;sw.classList.toggle('away',!now);sw.title=now&&none?'This clip has no sound':''}
+const still=()=>{light.poster='vid/light.webp'};
+function run(v){if(held.has(v)||!v.paused)return;const p=v.play();if(p)p.catch(()=>{if(!v.muted){sound=false;voice();v.play().catch(()=>{})}else if(v===light)still()})}
+sw.addEventListener('click',()=>{sound=!sound;if(sound&&now===light)light.currentTime=0;if(sound&&now&&held.has(now)){held.delete(now);mark(now)}voice();if(now)run(now)});
+
+/* ---- tap a film to pause it ---- */
+const icon=$('.tap svg',filmbox).outerHTML;
+shots.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='tap';b.innerHTML=icon;s.append(b)});
+const box=v=>v===light?filmbox:v.closest('.shot');
+const label=v=>v===light?'the opening film':'the '+NAMES[vids.indexOf(v)];
+function mark(v){const h=held.has(v),b=box(v);b.classList.toggle('paused',h);$('.tap',b).setAttribute('aria-label',(h?'Play ':'Pause ')+label(v))}
+[light,...vids].forEach(v=>{mark(v);$('.tap',box(v)).addEventListener('click',()=>{if(v.paused){held.delete(v);run(v)}else{held.add(v);v.pause()}mark(v)})});
+
+/* ---- photos: open one and its neighbours squeeze ---- */
+let group=-1;
+function open(p){pane.forEach(x=>{const on=x===p;x.classList.toggle('open',on);x.setAttribute('aria-pressed',on)})}
+function setGroup(g){if(g===group)return;group=g;pane.forEach(x=>x.classList.toggle('in',+x.dataset.g===g));panes.classList.toggle('duo',g===1);open(g===0?pane[0]:null);photoSeg&&photoSeg.set(g)}
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+pane.forEach(p=>{p.addEventListener('click',()=>open(p.classList.contains('open')&&group!==0?null:p));if(fine)p.addEventListener('pointerenter',()=>open(p))});
+
+/* ---- about: experience / tools ---- */
+const tabs=segment($('#tabs')),pn=[$('#p0'),$('#p1')];$('#panels').classList.add('solo');
+function tab(i,go){tabs.set(i);pn.forEach((p,k)=>p.hidden=k!==i);tabs.btns.forEach((b,k)=>b.tabIndex=k===i?0:-1);
+  if(go&&LIVE)$$('.rowx',pn[i]).forEach((r,k)=>r.animate([{opacity:0,transform:'scaleY(.7)',transformOrigin:'0 0'},{opacity:1,transform:'none',transformOrigin:'0 0'}],{duration:420,delay:k*36,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}
+tabs.btns.forEach((b,i)=>{b.addEventListener('click',()=>tab(i,true));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){tab(1-i,true);tabs.btns[1-i].focus()}})});
+tab(0);
+
+/* ---- copy email ---- */
+const cp=$('#copy');let ct;
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('srivastavaswastik016@gmail.com');cp.textContent='Copied'}catch{cp.textContent='Press and hold the address to copy it'}
+  if(LIVE)cp.animate([{transform:'scale(.94,.78)'},{transform:'none'}],{duration:480,easing:'cubic-bezier(.2,1.6,.4,1)'});clearTimeout(ct);ct=setTimeout(()=>cp.textContent='Copy address',2200)});
+
+let filmSeg,photoSeg;
+if(!LIVE){
+  /* plain page: play what is on screen, nothing pinned */
+  setGroup(-2);still();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){now=e.target;voice()}else e.target.pause()}),{threshold:.6});
+  [light,...vids].forEach(v=>{io.observe(v);held.add(v);v.removeAttribute('autoplay');v.pause();mark(v)});light.load();
+  const hd=()=>{const d=scrollY<hero.offsetHeight-60||contact.getBoundingClientRect().top<30;bar.classList.toggle('dark',d);bar.classList.toggle('solid',!d)};
+  addEventListener('scroll',hd,{passive:true});hd();voice();return;
+}
+
+/* ---- live page ---- */
+const ghost=$('.copy',hero).cloneNode(true),gh=document.createElement('div');
+gh.className='ghost';gh.setAttribute('aria-hidden','true');gh.inert=true;$('.name',ghost).classList.remove('lightup');
+gh.append(document.createElement('div'),ghost);stage.prepend(gh);
+const whiteName=$('.name',hero),inkName=$('.name',ghost),copyRow=$('.row',hero);
+
+filmSeg=segment($('#filmctl .seg'));photoSeg=segment($('#photoctl .seg'));
+const END=8,CUT=[.78,1.85,2.85,3.85],REST=[1.5,2.55,3.55,4.5],OPEN=4.85,PREST=[5.85,6.8,7.6];
+const upright=matchMedia('(orientation:portrait) and (max-width:1100px)');
+let W,H,step,P,L,R=12,small,fc;
+function measure(){
+  W=stage.clientWidth;H=stage.clientHeight;small=upright.matches;step=H*(small?.72:.82);
+  track.style.height=H+END*step+'px';
+  const pad=Math.max(W*.045,20),s=stage.style,set=(k,v)=>s.setProperty(k,v+'px');
+  if(small){
+    set('--tw',W-2*pad);set('--cb',18);
+    const foot=16+Math.max(...txts.map(t=>t.offsetHeight),ptxt.offsetHeight)+16+52+18,h=Math.min(H-64-foot,(W-2*pad)*16/9),w=h*9/16;
+    P={x:(W-w)/2,y:64,w,h};L={x:pad,y:64,w:W-2*pad,h:H-64-foot};
+    set('--tt',64+h+16);
+    ptxt.style.top=64+L.h+16+'px';
+  }else{
+    const tw=Math.max(Math.min(W*.33,480),$('#photoctl').offsetWidth),l=pad+tw+W*.05,fh=H-76-34,w=Math.min(fh*9/16,W-pad-l),h=w*16/9;
+    P={x:l+(W-pad-l-w)/2,y:76+(fh-h)/2,w,h};L={x:l,y:76,w:W-pad-l,h:fh};
+    set('--tw',tw);set('--cb',34);set('--tb',34+52+34);ptxt.style.top='';
+  }
+  set('--px',P.x);set('--py',P.y);set('--pw',P.w);set('--ph',P.h);set('--ly',L.y);set('--lx',L.x);set('--lw',L.w);set('--lh',L.h);
+  fc={x:light.offsetWidth/2+light.offsetLeft,y:filmbox.offsetTop+light.offsetTop+light.offsetHeight/2};
+}
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),inv=(a,b,x)=>clamp((x-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t;
+const io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const vis=(el,on)=>{const v=on?'visible':'hidden';if(el.style.visibility!==v)el.style.visibility=v};
+const top0=()=>track.offsetTop;
+const said=$$(':scope>*',contact);said.forEach(k=>k.style.transformOrigin='0 0');
+let cur=-1,view=-2;
+
+function playing(list){[light,...vids].forEach(v=>{
+  if(list.includes(v)){if(v!==light)prime(v);run(v)}
+  else{if(!v.paused)v.pause();if(wants.has(v)&&v!==light&&v.readyState)v.currentTime=from(v)}
+  list.includes(v)?wants.add(v):wants.delete(v)})}
+const from=v=>+v.dataset.from||.01,primed=new WeakSet();
+function prime(v){if(!v||primed.has(v))return;primed.add(v);
+  const park=()=>{if(v.paused&&v.currentTime<.02)v.currentTime=from(v)};
+  if(v.readyState>1)park();else{v.addEventListener('loadeddata',park,{once:true});v.preload='auto';if(v.readyState===0)v.load()}}
+let last='',pt;
+function draw(p){
+  /* 1. the hero squeezes down into the frame */
+  const e=io(inv(.1,.95,p)),r={t:mix(0,P.y,e),l:mix(0,P.x,e),r:mix(0,W-P.x-P.w,e),b:mix(0,H-P.y-P.h+140,e)};
+  hero.style.clipPath=`inset(${r.t}px ${r.r}px ${r.b}px ${r.l}px round ${R*Math.min(1,e*6)}px)`;
+  light.style.transform=`translate(${(P.x+P.w/2-fc.x)*e}px,${(P.y+P.h/2-fc.y)*e}px)`;
+  const nameOut=1-inv(.5,.8,p);whiteName.style.opacity=inkName.style.opacity=nameOut;
+  copyRow.style.opacity=1-inv(.12,.4,p);hero.inert=p>.45;
+  /* 2. films wipe up through the same frame */
+  const a=CUT.map((c,i)=>io(inv(c,c+(i?.42:.34),p))),b=io(inv(OPEN,OPEN+.6,p));
+  vis(hero,a[0]<1);vis(gh,nameOut>0);
+  shots.forEach((s,i)=>{
+    const next=i<3?a[i+1]:b,on=a[i]>0&&next<1;vis(s,on);if(!on)return;
+    s.style.zIndex=i===3?6:i+2;
+    wipes[i].style.clipPath=i===3?`inset(${(1-a[i])*100}% 0 ${b*100}% 0)`:`inset(${(1-a[i])*100}% 0 0 0)`;
+    vids[i].style.transform=`translateY(${(1-a[i])*16-next*12}%)`});
+  /* 3. the frame opens out for the photos */
+  const pv=p>OPEN-.05;vis(panes,pv);
+  if(pv)panes.style.clipPath=b<1?`inset(${mix(P.y-L.y,0,b)}px ${mix(L.x+L.w-P.x-P.w,0,b)}px ${mix(Math.max(0,L.y+L.h-P.y-P.h),0,b)}px ${mix(P.x-L.x,0,b)}px round ${R}px)`:'none';
+  /* captions, controls and playback follow */
+  const v=p<.92?-1:p<2.05?0:p<3.05?1:p<4.05?2:p<5.12?3:4;
+  if(v!==view){view=v;txts.forEach((t,i)=>t.classList.toggle('on',i===v));ptxt.classList.toggle('on',v===4);
+    $('#filmctl').classList.toggle('on',v>=0&&v<4);$('#photoctl').classList.toggle('on',v===4);
+    if(v>=0&&v<4){filmSeg.set(v);prime(vids[v+1])}}
+  if(p>.04)prime(vids[0]);
+  setGroup(p<6.35?0:p<7.2?1:2);
+  const list=[];if(a[0]<1)list.push(light);a.forEach((x,i)=>{if(x>0&&(i<3?a[i+1]:b)<1)list.push(vids[i])});
+  const gone=scrollY>top0()+track.offsetHeight-60;const L2=gone?[]:list;
+  const key=L2.map(x=>x.id).join();if(key!==last){const first=last==='';last=key;clearTimeout(pt);first?playing(L2):pt=setTimeout(playing,130,L2)}
+  const n=gone||v===4?null:v<0?light:vids[v];if(n!==now){now=n;voice()}
+  /* header and contact */
+  const c=contact.getBoundingClientRect().top/innerHeight,q=io(1-clamp((c-.08)/.8)),side=(1-q)*(small?24:34);
+  contact.style.clipPath=q<1?`inset(0 ${side}% 0 ${side}% round ${(1-q)*28}px)`:'none';
+  said.forEach(k=>k.style.transform=q<1?`translateX(${side*W/100}px) scale(${1-side/50})`:'none');
+  bar.classList.toggle('top',p<.7);bar.classList.toggle('dark',r.t<30||(q>.96&&c<.04));bar.classList.toggle('solid',gone&&c>.04);
+}
+let raf=0,t0=0;
+function tick(t){
+  const target=clamp((scrollY-top0())/step,0,END),dt=Math.min(50,t-t0||16);t0=t;
+  cur=cur<0||Math.abs(target-cur)>2.4?target:cur+(target-cur)*(1-Math.exp(-dt/70));
+  if(Math.abs(target-cur)<.0008)cur=target;
+  draw(cur);raf=cur===target?0:requestAnimationFrame(tick);
+}
+const wake=()=>{if(!raf){t0=performance.now();raf=requestAnimationFrame(tick)}};
+const goto=p=>scrollTo({top:top0()+p*step,behavior:'smooth'});
+filmSeg.btns.forEach((b,i)=>b.addEventListener('click',()=>goto(REST[i])));
+photoSeg.btns.forEach((b,i)=>b.addEventListener('click',()=>goto(PREST[i])));
+$$('a[href="#work"],a[href="#photos"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(0,'',a.hash);goto(a.hash==='#work'?REST[0]:PREST[0])}));
+let lw=0;
+function relayout(){if(innerWidth===lw&&Math.abs(stage.clientHeight-H)<2)return;const keep=lw?clamp((scrollY-top0())/step,0,END):-1,inside=keep>0&&keep<END;lw=innerWidth;measure();filmSeg.place();photoSeg.place();if(inside)scrollTo({top:top0()+keep*step,behavior:'instant'});cur=-1;wake()}
+addEventListener('resize',relayout);addEventListener('scroll',wake,{passive:true});
+document.fonts&&document.fonts.ready.then(()=>{lw=0;measure();cur=-1;wake()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){last='';wake()}});
+relayout();voice();
+if(location.hash==='#work'||location.hash==='#photos')requestAnimationFrame(()=>scrollTo({top:top0()+(location.hash==='#work'?REST[0]:PREST[0])*step,behavior:'instant'}));
+})();
 </script>
 </body>
 </html>
