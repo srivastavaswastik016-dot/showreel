@@ -99,25 +99,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .contact{background:var(--grain),radial-gradient(120% 90% at 20% 0,rgba(176,32,46,.5),rgba(176,32,46,0) 60%),var(--red)}
 #light{mix-blend-mode:lighten}
 
-/* ---------- one light for the whole page: beam, rims and shadows all follow it ---------- */
-.sky{display:none}
-.live .sky{display:block;position:absolute;inset:0 0 -140px;z-index:0;overflow:hidden;pointer-events:none}
-.live :is(.about,.contact)>.sky{inset:0;overflow:clip}
-.live :is(.about,.contact)>.sky .win{position:sticky;top:0;height:100svh;overflow:hidden}
-.live :is(.about,.contact)>:not(.sky,.edge,.vh){position:relative;z-index:1}
-.live .hall>.sky{inset:0;overflow:clip}.live .hall>.sky .win{position:sticky;top:0;height:100svh;overflow:hidden}
+/* ---------- edges: frames, panels and controls catch a fine bright edge, with a soft shadow opposite ---------- */
+.live :is(.about,.contact)>:not(.edge,.vh){position:relative;z-index:1}
 .live .hall>section{position:relative;z-index:1}
-.live .hero .sky{opacity:.5}.live .contact .sky{opacity:.8}
-.beam{position:absolute;left:0;top:-300px;width:300px;height:600px;transform-origin:0 50%;will-change:transform}
-.beam::before{content:"";position:absolute;inset:0;background:url(img/beam.webp) 0 0/100% 100%;transform-origin:0 50%;animation:sway 9s ease-in-out infinite alternate}
-.beam.gold::before{background-image:url(img/beam-gold.webp)}
-@keyframes sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
-.live .stage{background:var(--grain),var(--leaf) 0 0/600px,var(--lamp)}
-.live .about{background:var(--grain),var(--leaf) 0 100%/600px,var(--lamp)}
-.live .contact{background:var(--grain),var(--red)}
-.bar .sky{inset:0 0 -14px;z-index:-1;opacity:0;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-.bar.solid .sky{opacity:1}
-.bar .beam:not(.gold),.bar.dark .beam.gold{visibility:hidden}.bar.dark .beam:not(.gold){visibility:visible}
 /* rim: the edge that faces the light catches it */
 #rim,.edge{position:absolute;pointer-events:none;border-radius:12px;display:none}
 .live #rim{display:block;left:0;top:0;z-index:10}
@@ -136,8 +120,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #cast i:last-child{inset:16px;background:rgba(74,38,0,.3);box-shadow:0 0 24px 16px rgba(74,38,0,.3)}
 .live .reels .seg,.live .about .seg{box-shadow:calc(var(--dx)*7px) calc(var(--dy)*7px) 16px -4px rgba(74,38,0,.28)}
 .live .btn.lit{box-shadow:calc(var(--dx)*9px) calc(var(--dy)*9px) 22px -4px rgba(0,0,0,.5)}
-/* letters: a bright edge on the lit side, on gold; a falloff across the word, on black and red */
-.live .reels .big,.live .about h3{text-shadow:calc(var(--dx)*-1.1px) calc(var(--dy)*-1.1px) 0 rgba(255,251,234,.8),calc(var(--dx)*3px) calc(var(--dy)*3px) 7px rgba(74,38,0,.2)}
+/* letters: a soft falloff across the word, on black and red */
 .live :is(.photos,.contact) .big,.live .name.glow{background:linear-gradient(var(--la),#fff7e2 4%,var(--lamp) 42%,#b88d4d 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.14em;margin-bottom:-.14em}
 .live .wipe video{position:absolute;left:-1px;top:-1px;width:calc(100% + 2px);height:calc(100% + 2px);max-width:none}
 
@@ -236,7 +219,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tri #p1 .rowx p{grid-column:2;font-size:clamp(17px,1.1vw,21px)}
 .tri .about .side{padding-top:clamp(10px,2svh,22px)}
 .tri .contact{padding-block:clamp(96px,15svh,150px) 48px}
-.tri .contact>div:not(.sky,.foot,.edge){display:grid;grid-template-columns:var(--c8) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:var(--g);align-content:start}
+.tri .contact>div:not(.foot,.edge){display:grid;grid-template-columns:var(--c8) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:var(--g);align-content:start}
 .tri .contact h2{grid-row:1/3;font-size:min(calc(var(--c8)/3.75),33svh)}
 .tri .contact .say{align-self:end;margin:0}
 .tri .contact .acts{align-self:end;margin-top:26px}
@@ -274,7 +257,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </head>
 <body>
 <header class="bar dark top" id="bar">
-  <div class="sky" aria-hidden="true"><i class="beam gold"></i><i class="beam"></i></div>
   <a class="me" href="#top">Swastik Srivastava</a>
   <nav aria-label="Sections"><a href="#work">Work</a><a href="#photos">Images</a><a href="#about">About</a><a class="keep" href="#contact">Contact</a></nav>
   <div class="sws"><button class="switch" id="sound" type="button" role="switch" aria-checked="false"><span class="lab">Sound</span><span class="tr"><span class="kn"></span></span></button></div>
@@ -283,11 +265,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <main>
 <div class="track" id="top">
  <div class="stage" id="stage">
-  <div class="sky" aria-hidden="true"><i class="beam gold"></i></div>
   <div id="cast" aria-hidden="true"><i></i><i></i></div>
 
   <section class="hero" id="hero" aria-label="Introduction">
-    <div class="sky" aria-hidden="true"><i class="beam"></i></div>
     <div class="film" id="filmbox">
       <video id="light" src="vid/light.mp4" muted loop playsinline autoplay preload="auto" aria-label="A 60-second film about Swastik's work: photography, editing, motion and AI video"></video>
       <button class="tap" type="button" aria-label="Pause the opening film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.8l11-7.4c.6-.4.6-1.2 0-1.6l-11-7.4c-.7-.5-1.6 0-1.6.8z"/></svg></button>
@@ -322,7 +302,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <div class="ctl" id="filmctl"><div class="seg" role="group" aria-label="Choose a film"><button type="button">Indya</button><button type="button">Saffron</button><button type="button">Silchic</button><button type="button">Hodi</button></div></div>
   </section>
 
-  <div class="room" id="room"><div class="sky" aria-hidden="true"><i class="beam"></i></div></div>
+  <div class="room" id="room"></div>
   <section class="photos" id="photos">
     <div class="txt"><h2 class="big">Product images</h2><p class="k"><span id="pk">Hodi, jewellery and Urban Soule</span></p><p class="d">Campaigns, AI photoshoots and shop banners.</p></div>
     <div class="panes" id="panes">
@@ -343,7 +323,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </div>
 
 <div class="hall"><section class="about" id="about">
-  <div class="sky" aria-hidden="true"><div class="win"><i class="beam gold"></i></div></div><div class="edge" aria-hidden="true"></div>
+  <div class="edge" aria-hidden="true"></div>
   <h2 class="vh">About</h2>
   <div class="side"><div class="seg" id="tabs" role="tablist" aria-label="About Swastik"><button type="button" role="tab" id="t0" aria-controls="p0">Experience</button><button type="button" role="tab" id="t1" aria-controls="p1">Tools</button></div></div>
   <div class="panels" id="panels">
@@ -364,8 +344,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div>
 </section></div>
 
-<div class="hall"><div class="sky" aria-hidden="true"><div class="win"><i class="beam gold"></i></div></div><section class="contact dark" id="contact">
-  <div class="sky" aria-hidden="true"><div class="win"><i class="beam"></i></div></div><div class="edge" aria-hidden="true"></div>
+<div class="hall"><section class="contact dark" id="contact">
+  <div class="edge" aria-hidden="true"></div>
   <div>
     <h2 class="big">Have a film<br>to make?</h2>
     <p class="say">I'm looking for video editor and AI video editor roles, full-time, hybrid or remote. Email or call, and I'll get back to you.</p>
@@ -493,31 +473,24 @@ const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),inv=(a,b,x)=>clamp((x-a)/(b-a
 const io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const vis=(el,on)=>{const v=on?'visible':'hidden';if(el.style.visibility!==v)el.style.visibility=v};
 const top0=()=>track.offsetTop;
-const said=$$(':scope>:not(.sky,.edge)',contact);said.forEach(k=>k.style.transformOrigin='0 0');
+const said=$$(':scope>:not(.edge)',contact);said.forEach(k=>k.style.transformOrigin='0 0');
 const blend=(a,b,t)=>({x:mix(a.x,b.x,t),y:mix(a.y,b.y,t),w:mix(a.w,b.w,t),h:mix(a.h,b.h,t),r:mix(a.r,b.r,t)});
-/* ---- the light. One source crosses the page from left to right as you scroll; the pointer pulls its aim. ---- */
-const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const beams=$$('.beam'),homes=beams.map(b=>b.closest('.win')||b.closest('.sky')),rim=$('#rim'),cast=$('#cast'),cs=$$('i',cast);
-const lit=beams.map(b=>bar.contains(b)?()=>bar.classList.contains('solid')&&b.classList.contains('gold')!==bar.classList.contains('dark'):
-  hero.contains(b)?p=>p<1.2:room.contains(b)?p=>p>OPEN:stage.contains(b)?p=>p>.05&&p<OPEN+.62:()=>true);
+/* ---- which way the bright edges face: turns slowly from left to right as you scroll ---- */
+const rim=$('#rim'),cast=$('#cast'),cs=$$('i',cast);
 const PATH=[[0,-.1,-.2,.6,.6],[1.5,-.07,-.24,.5,.5],[4.5,.17,-.28,.5,.52],[6,.24,-.3,.5,.5],[11.6,.84,-.3,.5,.5],[12.85,1.08,-.2,.45,.56],[13.85,1.1,-.16,.3,.5]];
-const lamp={x:0,y:0,ax:0,ay:0,set:false},mouse={x:0,y:0,k:0};
-if(fine)addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.k=.42;wake()},{passive:true});
+const lamp={x:0,y:0,ax:0,ay:0,set:false};
 let lastRim='';
 function shine(p,dt){
   const u=p<END?p:END+(1-clamp(about.getBoundingClientRect().top/innerHeight))+(1-clamp(contact.getBoundingClientRect().top/innerHeight));
   let i=1;while(i<PATH.length-1&&PATH[i][0]<u)i++;
   const A=PATH[i-1],B=PATH[i],t=inv(A[0],B[0],u),at=k=>mix(A[k],B[k],t);
-  const goal={x:at(1)*W,y:at(2)*H,ax:mix(at(3)*W,mouse.x,mouse.k),ay:mix(at(4)*H,mouse.y,mouse.k)},f=lamp.set?1-Math.exp(-dt/190):1;
+  const goal={x:at(1)*W,y:at(2)*H,ax:at(3)*W,ay:at(4)*H},f=lamp.set?1-Math.exp(-dt/190):1;
   let moving=false;for(const k in goal){const d=goal[k]-lamp[k];if(Math.abs(d)>.4&&lamp.set){lamp[k]+=d*f;moving=true}else lamp[k]=goal[k]}
   lamp.set=true;
-  const dx=lamp.ax-lamp.x,dy=lamp.ay-lamp.y,n=Math.hypot(dx,dy),an=Math.atan2(dy,dx),K=Math.hypot(W,H)*1.5/300;
+  const dx=lamp.ax-lamp.x,dy=lamp.ay-lamp.y,n=Math.hypot(dx,dy);
   const deg=Math.atan2(dx,-dy)*180/Math.PI,q=Math.round(deg/2.5)*2.5,vx=dx/n,vy=dy/n;
   if(q!==lamp.q){lamp.q=q;const a=q*Math.PI/180;root.style.setProperty('--la',q+'deg');root.style.setProperty('--dx',Math.sin(a).toFixed(2));root.style.setProperty('--dy',(-Math.cos(a)).toFixed(2))}
   cs[0].style.transform=`translate(${vx*52}px,${vy*52}px)`;cs[1].style.transform=`translate(${vx*15}px,${vy*15}px)`;
-  beams.forEach((b,i)=>{const h=homes[i],bx=h.getBoundingClientRect(),on=lit[i](p)&&bx.bottom>0&&bx.top<innerHeight;
-    if(on!==b._on){b._on=on;b.style.display=on?'':'none'}
-    if(on)b.style.transform=`translate(${lamp.x}px,${lamp.y-bx.top}px) rotate(${an}rad) scale(${K})`});
   return moving;
 }
 function frame(x,y,w,h,rad,o,sh){
